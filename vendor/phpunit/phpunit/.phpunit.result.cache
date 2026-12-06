@@ -1,0 +1,1 @@
+{"version":2,"defects":[],"times":{"CatalogValidationTest::testValidCakeProductPassesValidation":0.007,"CatalogValidationTest::testMissingStockQuantityFailsValidation":0.001,"CatalogValidationTest::testNegativeOrNonNumericPriceFailsValidation":0,"CatalogValidationTest::testDisallowedImageExtensionFailsValidation":0}}
