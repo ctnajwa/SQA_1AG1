@@ -27,7 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["role"] = $dbRole;
             $stmt->close();
             $conn->close();
-            header("Location: " . ($dbRole === "Admin" ? "admin_dashboard.html" : "portal_catalog.html"));
+            header("Location: " . ($dbRole === "Admin" ? "admin_dashboard.php" : "portal_catalog.php"));
             exit;
         }
         $stmt->close();
