@@ -75,7 +75,7 @@
                 </a>
 
 
-                <a href="#" class="nav-item">
+                <a href="admin_purchase_orders.php" class="nav-item">
 
                     <span>📋</span>
 
