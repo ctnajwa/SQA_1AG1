@@ -1,73 +1,59 @@
 <?php
-require_once __DIR__ . '/purchase_order_common.php';
+require_once __DIR__ . "/admin_purchase_orders.php";
 
-$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+$id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
+$error = "";
 $order = null;
-$error = '';
 if (!$id || $id < 1) {
     http_response_code(400);
-    $error = 'A valid purchase order number is required.';
+    $error = "A valid purchase order ID is required.";
 } else {
     try {
         $order = po_load_order($conn, $id);
-        if (!$order) {
+        if ($order === null) {
             http_response_code(404);
-            $error = 'The requested purchase order was not found.';
+            $error = "The requested purchase order was not found.";
         }
     } catch (Throwable $exception) {
-        po_log_error($exception);
-        $error = 'Purchase order details could not be loaded. Confirm the database tables are installed and try again.';
+        http_response_code(500);
+        $error = $exception->getMessage();
     }
 }
-
-po_render_header('Purchase Order Details');
+$total = 0.0;
+if ($order) {
+    foreach ($order["items"] as $item) {
+        $total += (float) $item["quantity"] * (float) $item["unit_price"];
+    }
+}
+po_page_header("Purchase Order Details");
 ?>
-    <a class="btn btn-light" href="admin_purchase_orders.php">&larr; Back to Purchase Order List</a>
-    <h1 style="margin-top:14px">Purchase Order Details</h1>
-    <p class="subtitle">View supplier, delivery, and ingredient details.</p>
-    <?php if ($error !== ''): ?>
-      <div class="message" role="alert"><?= po_escape($error) ?></div>
-    <?php elseif ($order): ?>
-      <section class="card">
-        <h2>Order Information</h2>
-        <div class="form-grid">
-          <div><span class="muted">PO No.</span><p><?= po_escape(po_order_number($order['po_id'])) ?></p></div>
-          <div><span class="muted">Supplier</span><p><?= po_escape($order['supplier_name']) ?></p></div>
-          <div><span class="muted">Order Date</span><p><?= po_escape(date('d M Y', strtotime($order['order_date']))) ?></p></div>
-          <div><span class="muted">Expected Date</span><p><?= po_escape(date('d M Y', strtotime($order['expected_date']))) ?></p></div>
-          <div><span class="muted">Status</span><p><span class="status status-<?= po_escape(strtolower($order['status'])) ?>"><?= po_escape($order['status']) ?></span></p></div>
-          <div class="remarks-group"><span class="muted">Remarks</span><p><?= nl2br(po_escape($order['remarks'] ?: '—')) ?></p></div>
-        </div>
-      </section>
-      <section class="card">
-        <h2>Ingredients</h2>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>No.</th><th>Ingredient</th><th>Quantity</th><th>Unit</th><th>Unit Price (RM)</th><th>Total (RM)</th></tr></thead>
-            <tbody>
-              <?php $total = 0; foreach ($order['items'] as $index => $item):
-                  $lineTotal = (float) $item['quantity'] * (float) $item['unit_price'];
-                  $total += $lineTotal;
-              ?>
-                <tr>
-                  <td><?= $index + 1 ?></td>
-                  <td><?= po_escape($item['ingredient_name']) ?></td>
-                  <td><?= po_escape($item['quantity']) ?></td>
-                  <td><?= po_escape($item['unit']) ?></td>
-                  <td><?= number_format((float) $item['unit_price'], 2) ?></td>
-                  <td><?= number_format($lineTotal, 2) ?></td>
-                </tr>
-              <?php endforeach; ?>
-              <?php if (!$order['items']): ?><tr><td class="empty" colspan="6">No ingredients recorded for this order.</td></tr><?php endif; ?>
-            </tbody>
-            <tfoot><tr><td colspan="5" class="total">Total Amount (RM)</td><td class="total"><?= number_format($total, 2) ?></td></tr></tfoot>
-          </table>
-        </div>
-      </section>
-      <div class="form-actions">
-        <a class="btn btn-light" href="admin_purchase_orders.php">Back</a>
-        <a class="btn btn-primary" href="admin_create_purchase_order.php?id=<?= (int) $order['po_id'] ?>">Edit Purchase Order</a>
-        <a class="btn btn-danger" href="admin_delete_purchase_order.php?id=<?= (int) $order['po_id'] ?>">Delete Purchase Order</a>
-      </div>
+  <main class="main">
+    <a class="back" href="admin_purchase_orders.php">&larr; Back to Purchase Order List</a>
+    <header class="page-header"><div><h1>Purchase Order Details</h1><p>View supplier and ingredient order information.</p></div></header>
+    <?php if ($error !== ""): ?><div class="message visible" role="alert"><?= po_h($error) ?></div><?php elseif ($order): ?>
+    <section class="card"><h2>Order Information</h2><dl class="detail-grid">
+      <div><dt>PO No.</dt><dd><?= po_h($order["po_number"]) ?></dd></div>
+      <div><dt>Supplier</dt><dd><a href="edit_supplier.php?id=<?= (int) $order["supplier_id"] ?>"><?= po_h($order["supplier_name"]) ?></a></dd></div>
+      <div><dt>Order Date</dt><dd><?= po_h($order["order_date"]) ?></dd></div>
+      <div><dt>Expected Date</dt><dd><?= po_h($order["expected_date"]) ?></dd></div>
+      <div><dt>Status</dt><dd><span class="status status-<?= po_h(strtolower($order["status"])) ?>"><?= po_h($order["status"]) ?></span></dd></div>
+      <div class="wide"><dt>Remarks</dt><dd><?= nl2br(po_h($order["remarks"] ?: "—")) ?></dd></div>
+    </dl></section>
+    <section class="card"><h2>Ingredients</h2><div class="table-wrap"><table class="order-table">
+      <thead><tr><th>No.</th><th>Ingredient</th><th>Quantity</th><th>Unit</th><th>Unit Price (RM)</th><th>Total (RM)</th></tr></thead>
+      <tbody><?php foreach ($order["items"] as $index => $item): ?><tr>
+        <td><?= $index + 1 ?></td><td><?= po_h($item["ingredient_name"]) ?></td><td><?= po_h($item["quantity"]) ?></td><td><?= po_h($item["unit"]) ?></td>
+        <td><?= po_h(number_format((float) $item["unit_price"], 2)) ?></td><td><?= po_h(number_format((float) $item["quantity"] * (float) $item["unit_price"], 2)) ?></td>
+      </tr><?php endforeach; ?></tbody>
+      <tfoot><tr><td colspan="5">Total Amount</td><td><?= po_h(number_format($total, 2)) ?></td></tr></tfoot>
+    </table></div></section>
+    <div class="form-actions">
+      <a class="btn btn-light" href="admin_purchase_orders.php">Back</a>
+      <a class="btn btn-primary" href="admin_create_purchase_order.php?mode=edit&amp;id=<?= (int) $order["purchase_order_id"] ?>">Edit Purchase Order</a>
+      <a class="btn btn-danger" href="admin_delete_purchase_order.php?id=<?= (int) $order["purchase_order_id"] ?>">Delete Purchase Order</a>
+    </div>
     <?php endif; ?>
-<?php po_render_footer(); ?>
+  </main>
+</div>
+</body>
+</html>

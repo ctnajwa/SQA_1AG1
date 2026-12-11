@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchase Orders - SweetBites</title>
+
+<style>
+/* SweetBites admin layout, shared by all purchase-order screens. */
+:root {
+  --plum: #6e2c4a;
+  --heading: #4a1f33;
+  --tint: #f7f0f3;
+  --border: #e5e5e5;
+  --muted: #696569;
+  font: 14px/1.4 "Segoe UI", Arial, sans-serif;
+  color: #333;
+  background: #f5f5f5;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p, dl, dd { margin: 0; }
+input, select, textarea, button { font: inherit; }
+a { color: var(--plum); }
+:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 12px 26px;
+  background: white;
+  border-bottom: 1px solid #eee;
+}
+.brand, .user { display: flex; align-items: center; gap: 10px; }
+.brand { text-decoration: none; }
+.logo-box, .avatar { display: grid; place-items: center; background: var(--plum); color: white; }
+.logo-box { width: 38px; height: 38px; border-radius: 8px; font-size: 18px; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; font-size: 13px; font-weight: 700; }
+.brand-text .name { display: block; color: var(--heading); font-size: 15px; font-weight: 700; }
+.brand-text .sub, .user .name { display: block; color: var(--muted); font-size: 11px; }
+.user .info { text-align: right; font-size: 12px; }
+.user .role { font-weight: 600; }
+.user-menu { position: relative; }
+.user-menu summary { cursor: pointer; list-style: none; }
+.user-menu-dropdown { position: absolute; right: 0; min-width: 140px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; background: white; }
+.layout { display: flex; min-height: calc(100vh - 63px); }
+.sidebar { flex: 0 0 190px; padding: 22px 0; background: white; border-right: 1px solid #eee; }
+.sidebar a { display: block; padding: 12px 22px; border-left: 3px solid transparent; color: #666; font-size: 13.5px; text-decoration: none; }
+.sidebar a:hover { background: #faf5f7; }
+.sidebar a.active { border-color: var(--plum); background: var(--tint); color: var(--heading); font-weight: 600; }
+.main { flex: 1; min-width: 0; padding: 26px 32px 40px; }
+h1 { color: var(--heading); font-size: 22px; line-height: 1.25; }
+h2 { margin-bottom: 16px; color: var(--heading); font-size: 16px; }
+.page-header, .subtitle { margin-bottom: 22px; }
+.page-header:has(> .btn), .po-section-heading, .pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.page-header p, .subtitle { margin-top: 4px; color: var(--muted); font-size: 12.5px; }
+.back, .breadcrumb a { display: inline-block; margin-bottom: 14px; font-size: 13px; }
+.card { margin-bottom: 18px; padding: 22px 24px; background: white; border: 1px solid #eee; border-radius: 10px; box-shadow: 0 1px 3px #00000008; }
+.toolbar, .date-range, .form-actions, div.actions, .page-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; }
+.toolbar { margin-bottom: 18px; }
+.toolbar label:has(input[type="search"]), .toolbar > .search { flex: 1 1 190px; }
+label, .filter-group, dt, .detail-label { color: #555; font-size: 12px; font-weight: 600; }
+input:not([type="hidden"]), select, textarea {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px 10px;
+  border: 1px solid #dcdcdc;
+  border-radius: 6px;
+  background: #fafafa;
+  color: #333;
+  font: 400 13px "Segoe UI", Arial, sans-serif;
+}
+input:not([type="hidden"]), select, .btn { min-height: 36px; }
+.date-range input { width: auto; }
+textarea { min-height: 72px; resize: vertical; }
+.required, .warning { color: #992e44; }
+.btn, .page-button, .remove-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn-primary, .page-button.active { background: var(--plum); color: white; }
+.btn-primary:hover { background: var(--heading); }
+.btn-light, .page-button { border-color: #dfd3d8; background: white; color: var(--plum); }
+.btn-light:hover { background: var(--tint); }
+.btn-danger, .remove-item { background: #fae7e9; color: #a22636; }
+.btn-danger:hover, .remove-item:hover { background: #f5d5da; }
+button:disabled { opacity: .5; cursor: default; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { padding: 12px 10px; text-align: left; }
+th { background: var(--tint); color: var(--heading); font-size: 12px; white-space: nowrap; }
+td { border-bottom: 1px solid #eee; }
+tbody tr:hover { background: #fcfafb; }
+.order-id, td.actions, .order-table td:nth-child(3), .order-table td:nth-child(4) { white-space: nowrap; }
+.order-id, tfoot { font-weight: 600; color: var(--heading); }
+td.actions .btn { min-height: 30px; padding: 4px 8px; }
+td.actions .btn + .btn { margin-left: 3px; }
+.action-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.status { display: inline-block; padding: 4px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+.status-pending { background: #fff0d1; color: #805600; }
+.status-processing { background: #e9f0fb; color: #37588a; }
+.status-ordered { background: #f0e9f6; color: #694783; }
+.status-received, .message.success { background: #e5f3e7; color: #326742; }
+.status-cancelled, .message { background: #fae7e9; color: #923849; }
+.empty, .item-empty { padding: 24px; text-align: center; color: var(--muted); }
+.pagination { margin-top: 16px; font-size: 12px; color: var(--muted); }
+.page-controls { gap: 4px; }
+.page-button { min-width: 30px; padding: 5px 8px; }
+.message { display: none; padding: 12px 16px; margin-bottom: 16px; border-radius: 6px; }
+.message.visible { display: block; }
+.form-grid, .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; }
+.wide, .remarks, .remarks-group { grid-column: 1 / -1; }
+.detail-value, dd { display: block; margin-top: 4px; overflow-wrap: anywhere; }
+.po-section-heading, .item-entry { margin-bottom: 16px; }
+.po-section-heading h2 { margin: 0; }
+.item-entry, .po-item-row { display: grid; grid-template-columns: minmax(145px, 2fr) repeat(3, minmax(75px, 1fr)) auto; align-items: end; gap: 12px; }
+.po-item-row + .po-item-row, .order-total { border-top: 1px solid #eee; margin-top: 14px; padding-top: 14px; }
+.form-actions, div.actions { justify-content: flex-end; }
+.order-summary { margin: 14px 0 20px; overflow-wrap: anywhere; }
+.order-total { text-align: right; }
+.order-total output { margin-left: 12px; color: var(--heading); font-weight: 700; }
+
+@media (max-width: 960px) {
+  .item-entry, .po-item-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .item-entry > button, .po-item-row > button { justify-self: start; }
+}
+@media (max-width: 760px) {
+  .navbar { padding: 10px 16px; }
+  .layout { display: block; }
+  .sidebar { display: flex; flex-wrap: wrap; padding: 4px 8px; border: 0; border-bottom: 1px solid #eee; }
+  .sidebar a { padding: 8px 10px; border-left: 0; border-bottom: 2px solid transparent; font-size: 12px; }
+  .main { padding: 20px 16px; }
+  .card { padding: 16px; }
+}
+@media (max-width: 480px) {
+  .toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toolbar label:has(input[type="search"]), .toolbar > .search, .date-group { grid-column: 1 / -1; }
+  .date-range { flex-wrap: nowrap; }
+  .date-range input { flex: 1; width: 0; }
+  .item-entry > :first-child, .po-item-row > :first-child { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<!-- Top Navigation -->
+<div class="navbar">
+  <div class="brand">
+    <div class="logo-box">🎂</div>
+    <div class="brand-text">
+      <div class="name">SweetBites</div>
+      <div class="sub">Inventory System</div>
+    </div>
+  </div>
+  <div class="user-menu">
+    <details>
+      <summary class="user" aria-label="Open admin menu">
+        <div class="avatar">A</div>
+        <div class="info">
+          <div class="role">Administrator</div>
+          <div class="name">Admin</div>
+        </div>
+      </summary>
+      <div class="user-menu-dropdown">
+        <a href="login.php">Sign in</a>
+      </div>
+    </details>
+  </div>
+</div>
+<div class="layout">
+  <nav class="sidebar" aria-label="Main navigation">
+    <a href="admin_dashboard.php">Dashboard</a>
+    <a href="admin_ingredient.php">Ingredient Stock</a>
+    <a href="supplier.php">Supplier</a>
+    <a href="admin_purchase_orders.html" class="active" aria-current="page">Purchase Order</a>
+    <a href="admin_catalog.php">Product Catalog</a>
+  </nav>
+  <main class="main">
+    <div class="page-header">
+      <div><h1>Purchase Order List</h1><p>View and manage purchase orders</p></div>
+      <a class="btn btn-primary" href="admin_create_purchase_order.html">+ Create Purchase Order</a>
+    </div>
+    <div id="message" class="message" role="alert"></div>
+    <section class="card" aria-label="Purchase order list">
+      <div class="toolbar">
+        <input id="searchInput" class="search" type="search" placeholder="Search purchase order, supplier..." aria-label="Search purchase orders">
+        <label class="filter-group">Status
+          <select id="statusFilter" class="filter" aria-label="Filter by order status">
+            <option value="">All Status</option><option>Pending</option><option>Processing</option><option>Ordered</option><option>Received</option><option>Cancelled</option>
+          </select>
+        </label>
+        <div class="filter-group date-group"><span>Date Range</span><div class="date-range">
+          <input id="dateFrom" class="filter" type="date" aria-label="Start date">
+          <input id="dateTo" class="filter" type="date" aria-label="End date">
+        </div></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>PO No.</th><th>Supplier</th><th>Order Date</th><th>Expected Date</th><th>Total Items</th><th>Total Amount (RM)</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="orderRows"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty" hidden>No purchase orders found. Create an order to get started.</div>
+      <div class="pagination">
+        <span id="pageSummary" aria-live="polite"></span>
+        <div id="pageControls" class="page-controls" aria-label="Purchase order pages"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+window.PurchaseOrderStore = (function() {
+  const key = 'sweetbites.purchaseOrders';
+  const samples = [
+    { id: 'PO-2026015', supplier: 'Kirthana Supplies', orderDate: '2026-10-10', expectedDate: '2026-10-15', status: 'Pending', remarks: '', items: [{ ingredient: 'All-purpose flour', quantity: 10, unit: 'kg', unitPrice: 4.5 }, { ingredient: 'Unsalted butter', quantity: 5, unit: 'kg', unitPrice: 15 }, { ingredient: 'Eggs', quantity: 20, unit: 'pcs', unitPrice: 1.25 }] },
+    { id: 'PO-2026014', supplier: "Baker's Mart", orderDate: '2026-10-05', expectedDate: '2026-10-08', status: 'Received', remarks: '', items: [{ ingredient: 'All-purpose flour', quantity: 20, unit: 'kg', unitPrice: 5 }, { ingredient: 'Caster sugar', quantity: 10, unit: 'kg', unitPrice: 5.05 }] },
+    { id: 'PO-2026013', supplier: 'Fresh Dairy Sdn Bhd', orderDate: '2026-10-01', expectedDate: '2026-10-04', status: 'Processing', remarks: '', items: [{ ingredient: 'Unsalted butter', quantity: 10, unit: 'kg', unitPrice: 15 }, { ingredient: 'Eggs', quantity: 100, unit: 'pcs', unitPrice: 1.3 }] },
+    { id: 'PO-2026012', supplier: 'Sugar & Flour Trading', orderDate: '2026-09-28', expectedDate: '2026-10-03', status: 'Cancelled', remarks: '', items: [{ ingredient: 'Caster sugar', quantity: 20, unit: 'kg', unitPrice: 6 }, { ingredient: 'All-purpose flour', quantity: 10, unit: 'kg', unitPrice: 7 }] },
+    { id: 'PO-2026011', supplier: 'Daily Ingredients Co.', orderDate: '2026-09-20', expectedDate: '2026-09-25', status: 'Received', remarks: '', items: [{ ingredient: 'Heavy cream', quantity: 10, unit: 'L', unitPrice: 16 }, { ingredient: 'Unsalted butter', quantity: 20, unit: 'kg', unitPrice: 15 }, { ingredient: 'Eggs', quantity: 100, unit: 'pcs', unitPrice: 1.05 }] },
+    { id: 'PO-2026010', supplier: 'Cake Supplies MY', orderDate: '2026-09-15', expectedDate: '2026-09-18', status: 'Pending', remarks: '', items: [{ ingredient: 'Vanilla extract', quantity: 2, unit: 'L', unitPrice: 42.5 }] },
+    { id: 'PO-2026009', supplier: 'Happy Baking Sdn Bhd', orderDate: '2026-09-10', expectedDate: '2026-09-12', status: 'Received', remarks: '', items: [{ ingredient: 'All-purpose flour', quantity: 100, unit: 'kg', unitPrice: 4.5 }, { ingredient: 'Caster sugar', quantity: 40, unit: 'kg', unitPrice: 6 }, { ingredient: 'Eggs', quantity: 100, unit: 'pcs', unitPrice: 1.1 }] },
+    { id: 'PO-2026008', supplier: 'TasteWell Supplier', orderDate: '2026-09-01', expectedDate: '2026-09-05', status: 'Processing', remarks: '', items: [{ ingredient: 'Cocoa powder', quantity: 10, unit: 'kg', unitPrice: 18 }, { ingredient: 'Cream cheese', quantity: 10, unit: 'kg', unitPrice: 14 }] }
+  ];
+  function save(orders) { localStorage.setItem(key, JSON.stringify(orders)); }
+  function load() {
+    const saved = localStorage.getItem(key);
+    if (saved === null) { save(samples); return samples; }
+    const orders = JSON.parse(saved);
+    if (!Array.isArray(orders)) throw new Error('Saved purchase orders have an invalid format.');
+    const prices = { 'All-purpose flour': 4.5, 'Caster sugar': 5.2, 'Unsalted butter': 15, Eggs: 0.8, 'Cocoa powder': 18, 'Vanilla extract': 32, 'Cream cheese': 22, 'Heavy cream': 16, 'Fresh strawberries': 12 };
+    orders.forEach(function(order) {
+      if (!order || typeof order.id !== 'string' || !Array.isArray(order.items)) throw new Error('A saved purchase order has invalid data.');
+      order.expectedDate = order.expectedDate || order.orderDate;
+      order.remarks = order.remarks || '';
+      order.items.forEach(function(item) {
+        if (!item || typeof item.ingredient !== 'string') throw new Error('A saved purchase order has invalid ingredient data.');
+        item.unit = item.unit || 'kg';
+        item.unitPrice = Number.isFinite(Number(item.unitPrice)) ? Number(item.unitPrice) : (prices[item.ingredient] || 0);
+      });
+    });
+    save(orders);
+    return orders;
+  }
+  function total(order) {
+    return order.items.reduce(function(sum, item) { return sum + Number(item.quantity) * Number(item.unitPrice || 0); }, 0);
+  }
+  function formatDate(date) {
+    return date ? new Date(date + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+  }
+  return {
+    load: load, save: save, total: total, formatDate: formatDate,
+    formatAmount: function(amount) { return 'RM ' + amount.toFixed(2); },
+    nextId: function(orders) {
+      const highest = orders.reduce(function(max, order) {
+        const match = /^PO-(\d+)$/.exec(order.id);
+        return match ? Math.max(max, Number(match[1])) : max;
+      }, 1000);
+      return 'PO-' + String(highest + 1);
+    }
+  };
+})();
+</script>
+<script>
+  const pageSize = 8;
+  const rows = document.getElementById('orderRows');
+  const message = document.getElementById('message');
+  const store = window.PurchaseOrderStore;
+  let orders = [];
+  let currentPage = 1;
+
+  function showError(text) {
+    message.textContent = text;
+    message.classList.add('visible');
+  }
+
+  function statusClass(status) {
+    return 'status-' + status.toLowerCase();
+  }
+
+  function makeCell(text, className) {
+    const cell = document.createElement('td');
+    cell.textContent = text;
+    if (className) cell.className = className;
+    return cell;
+  }
+
+  function addIcon(link, paths) {
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('aria-hidden', 'true');
+    paths.forEach(function(pathData) {
+      const path = document.createElementNS('http://www.w3.org/2000/svg', pathData.tag);
+      Object.keys(pathData.attributes).forEach(function(attribute) {
+        path.setAttribute(attribute, pathData.attributes[attribute]);
+      });
+      icon.appendChild(path);
+    });
+    link.classList.add('action-icon');
+    link.appendChild(icon);
+  }
+
+  function renderOrders() {
+    const query = document.getElementById('searchInput').value.trim().toLowerCase();
+    const status = document.getElementById('statusFilter').value;
+    const dateFrom = document.getElementById('dateFrom').value;
+    const dateTo = document.getElementById('dateTo').value;
+    if (dateFrom && dateTo && dateFrom > dateTo) {
+      showError('Start date must be on or before the end date.');
+      return;
+    }
+    message.classList.remove('visible');
+    const filtered = orders.filter(function(order) {
+      const matchesQuery = [order.id, order.supplier].join(' ').toLowerCase().includes(query);
+      const matchesDate = (!dateFrom || order.orderDate >= dateFrom) && (!dateTo || order.orderDate <= dateTo);
+      return matchesQuery && (!status || order.status === status) && matchesDate;
+    });
+    const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+    currentPage = Math.min(currentPage, pageCount);
+    const start = (currentPage - 1) * pageSize;
+    const pageOrders = filtered.slice(start, start + pageSize);
+    rows.replaceChildren();
+    pageOrders.forEach(function(order) {
+      const row = document.createElement('tr');
+      row.appendChild(makeCell(order.id, 'order-id'));
+      row.appendChild(makeCell(order.supplier));
+      row.appendChild(makeCell(store.formatDate(order.orderDate)));
+      row.appendChild(makeCell(store.formatDate(order.expectedDate)));
+      row.appendChild(makeCell(String(order.items.length)));
+      row.appendChild(makeCell(store.total(order).toFixed(2)));
+      const statusCell = document.createElement('td');
+      const badge = document.createElement('span');
+      badge.className = 'status ' + statusClass(order.status);
+      badge.textContent = order.status;
+      statusCell.appendChild(badge);
+      row.appendChild(statusCell);
+      const actions = document.createElement('td');
+      actions.className = 'actions';
+      const viewButton = document.createElement('a');
+      viewButton.className = 'btn btn-light';
+      viewButton.href = 'admin_view_purchase_order.html?id=' + encodeURIComponent(order.id);
+      viewButton.setAttribute('aria-label', 'View ' + order.id);
+      viewButton.title = 'View purchase order';
+      addIcon(viewButton, [
+        { tag: 'path', attributes: { d: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z' } },
+        { tag: 'circle', attributes: { cx: '12', cy: '12', r: '3' } }
+      ]);
+      const editLink = document.createElement('a');
+      editLink.className = 'btn btn-light';
+      editLink.href = 'admin_create_purchase_order.html?mode=edit&id=' + encodeURIComponent(order.id);
+      editLink.textContent = '✎';
+      editLink.setAttribute('aria-label', 'Edit ' + order.id);
+      const deleteButton = document.createElement('a');
+      deleteButton.className = 'btn btn-danger';
+      deleteButton.href = 'admin_delete_purchase_order.html?id=' + encodeURIComponent(order.id);
+      deleteButton.setAttribute('aria-label', 'Delete ' + order.id);
+      deleteButton.title = 'Delete purchase order';
+      addIcon(deleteButton, [
+        { tag: 'path', attributes: { d: 'M3 6h18' } },
+        { tag: 'path', attributes: { d: 'M8 6V4h8v2' } },
+        { tag: 'path', attributes: { d: 'm19 6-1 14H6L5 6' } },
+        { tag: 'path', attributes: { d: 'M10 11v5M14 11v5' } }
+      ]);
+      actions.append(viewButton, editLink, deleteButton);
+      row.appendChild(actions);
+      rows.appendChild(row);
+    });
+    const emptyState = document.getElementById('emptyState');
+    emptyState.textContent = query || status || dateFrom || dateTo ? 'No purchase orders match your filters.' : 'No purchase orders found. Create an order to get started.';
+    emptyState.hidden = filtered.length > 0;
+    document.getElementById('pageSummary').textContent = filtered.length ? 'Showing ' + (start + 1) + ' to ' + Math.min(start + pageSize, filtered.length) + ' of ' + filtered.length + ' entries' : 'Showing 0 entries';
+    renderPagination(pageCount);
+  }
+
+  function renderPagination(pageCount) {
+    const controls = document.getElementById('pageControls');
+    controls.replaceChildren();
+    function addPageButton(label, page, disabled, active) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'page-button' + (active ? ' active' : '');
+      button.textContent = label;
+      button.disabled = disabled;
+      if (active) button.setAttribute('aria-current', 'page');
+      button.addEventListener('click', function() {
+        currentPage = page;
+        renderOrders();
+      });
+      controls.appendChild(button);
+    }
+    addPageButton('‹', Math.max(1, currentPage - 1), currentPage === 1, false);
+    for (let page = 1; page <= pageCount; page += 1) {
+      addPageButton(String(page), page, false, page === currentPage);
+    }
+    addPageButton('›', Math.min(pageCount, currentPage + 1), currentPage === pageCount, false);
+  }
+
+  document.getElementById('searchInput').addEventListener('input', function() { currentPage = 1; renderOrders(); });
+  document.getElementById('statusFilter').addEventListener('change', function() { currentPage = 1; renderOrders(); });
+  document.getElementById('dateFrom').addEventListener('change', function() { currentPage = 1; renderOrders(); });
+  document.getElementById('dateTo').addEventListener('change', function() { currentPage = 1; renderOrders(); });
+  try {
+    orders = store.load();
+    renderOrders();
+  } catch (error) {
+    showError('Purchase orders could not be loaded: ' + error.message);
+    document.getElementById('emptyState').hidden = false;
+  }
+</script>
+</body>
+</html>
