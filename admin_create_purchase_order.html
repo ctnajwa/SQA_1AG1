@@ -4,91 +4,161 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Create Purchase Order - SweetBites</title>
+
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
-  [hidden] { display: none !important; }
-  body { background: #F5F5F5; color: #333; }
-  .navbar { background: white; padding: 12px 26px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #EEE; position: sticky; top: 0; z-index: 50; }
-  .brand, .user { display: flex; align-items: center; gap: 10px; }
-  .logo-box, .avatar { width: 38px; height: 38px; background: #6E2C4A; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; }
-  .logo-box { font-size: 18px; }
-  .brand-text .name { font-size: 15px; font-weight: 700; color: #4A1F33; line-height: 1.1; }
-  .brand-text .sub { font-size: 10.5px; color: #999; margin-top: 1px; }
-  .avatar { width: 34px; height: 34px; border-radius: 50%; font-size: 13px; font-weight: 700; }
-  .user .info { text-align: right; font-size: 12px; line-height: 1.3; }
-  .user .role { color: #333; font-weight: 600; }
-  .user .name { color: #999; }
-  .layout { display: flex; min-height: calc(100vh - 63px); }
-  .sidebar { width: 190px; background: white; border-right: 1px solid #EEE; padding: 22px 0; flex-shrink: 0; }
-  .sidebar a { display: block; padding: 12px 22px; font-size: 13.5px; color: #666; text-decoration: none; border-left: 3px solid transparent; }
-  .sidebar a.active { color: #4A1F33; font-weight: 600; border-left-color: #6E2C4A; background: #F7F0F3; }
-  .sidebar a:hover { background: #FAF5F7; }
-  .main { flex: 1; padding: 20px 28px 30px; max-width: 1100px; min-width: 0; }
-  .breadcrumb { font-size: 12.5px; color: #999; margin-bottom: 14px; }
-  .breadcrumb a { color: #6E2C4A; text-decoration: none; }
-  .breadcrumb a:hover { text-decoration: underline; }
-  .page-header { margin-bottom: 14px; }
-  .page-header h1 { font-size: 22px; color: #4A1F33; margin-bottom: 4px; }
-  .page-header p { font-size: 12.5px; color: #999; }
-  .card { background: white; border: 1px solid #EEE; border-radius: 10px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,.03); margin-bottom: 12px; }
-  .card h2 { color: #4A1F33; font-size: 15px; margin-bottom: 12px; }
-  .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; }
-  .form-group { display: flex; flex-direction: column; gap: 7px; }
-  .form-group label { color: #555; font-size: 12.5px; font-weight: 600; }
-  .required { color: #C62828; }
-  input, select, textarea { width: 100%; border: 1px solid #DDD; border-radius: 6px; padding: 8px 10px; font-size: 12.5px; color: #333; background: white; min-width: 0; }
-  textarea { min-height: 54px; resize: vertical; }
-  input:focus, select:focus, button:focus-visible, a:focus-visible { outline: 2px solid #6E2C4A; outline-offset: 2px; border-color: #6E2C4A; }
-  .remarks-group { grid-column: 1 / -1; }
-  .item-entry { display: grid; grid-template-columns: minmax(155px, 1.4fr) minmax(85px, .7fr) minmax(85px, .65fr) minmax(105px, .8fr) auto; gap: 10px; align-items: end; padding: 12px; background: #FCF5F8; border-radius: 8px; margin-bottom: 12px; }
-  .item-entry .form-group { gap: 5px; }
-  .item-entry label { font-size: 11px; }
-  .table-wrap { overflow-x: auto; }
-  .items-table { width: 100%; border-collapse: collapse; min-width: 560px; }
-  .items-table th, .items-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #F0E8EC; font-size: 12px; }
-  .items-table th { color: #6E2C4A; background: #FCF5F8; font-size: 11px; }
-  .items-table tfoot td { background: #FCF5F8; font-weight: 700; }
-  .items-table .amount { text-align: right; }
-  .item-empty { color: #888; text-align: center !important; padding: 16px !important; }
-  .remove-item { border: 1px solid #F4D9D8; border-radius: 6px; background: #FCEDEC; color: #B42318; cursor: pointer; min-width: 32px; height: 30px; font-size: 16px; }
-  .remove-item:hover { background: #FCEDEC; }
-  .btn { display: inline-block; border: 0; border-radius: 6px; padding: 9px 16px; cursor: pointer; font-size: 12.5px; font-weight: 600; text-decoration: none; text-align: center; }
-  .btn-primary { background: #6E2C4A; color: white; }
-  .btn-primary:hover { background: #5A2139; }
-  .btn-light { border: 1px solid #EDE3E7; color: #6E2C4A; background: white; }
-  .btn-light:hover { background: #F7F0F3; }
-  .add-item { height: 36px; white-space: nowrap; }
-  .total-amount { color: #6E2C4A; font-size: 14px; }
-  .form-actions { display: flex; justify-content: flex-end; gap: 10px; }
-  .message { display: none; padding: 12px 14px; margin-bottom: 16px; background: #FCEDEC; color: #8B302D; border-radius: 6px; font-size: 13px; }
-  .message.visible { display: block; }
-  @media (max-width: 900px) {
-    .sidebar { display: none; }
-    .navbar { padding: 8px 16px; }
-    .main { max-width: none; padding: 10px 16px 22px; }
-    .page-header { margin-bottom: 9px; }
-    .page-header h1 { font-size: 20px; }
-    .page-header p { font-size: 11.5px; }
-    .card { padding: 12px 14px; margin-bottom: 9px; }
-    .card h2 { margin-bottom: 9px; }
-    .form-grid { gap: 8px 12px; }
-    .form-group { gap: 4px; }
-    textarea { min-height: 42px; }
-    .item-entry { padding: 8px; gap: 7px; }
-    .items-table th, .items-table td { padding: 6px 7px; }
-    .form-actions { position: sticky; bottom: 0; background: #F5F5F5; padding: 9px 0; z-index: 5; }
-  }
-  @media (max-width: 600px) {
-    .navbar { padding: 10px 14px; }
-    .main { padding: 14px 12px 22px; }
-    .user .info { display: none; }
-    .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .item-entry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .item-entry .add-item { grid-column: 1 / -1; }
-    .card { padding: 14px 12px; }
-    .form-actions { position: sticky; bottom: 0; background: #F5F5F5; padding: 10px 0; z-index: 5; }
-  }
-  @media (max-width: 380px) { .form-grid { grid-template-columns: 1fr; } }
+/* SweetBites admin layout, shared by all purchase-order screens. */
+:root {
+  --plum: #6e2c4a;
+  --heading: #4a1f33;
+  --tint: #f7f0f3;
+  --border: #e5e5e5;
+  --muted: #696569;
+  font: 14px/1.4 "Segoe UI", Arial, sans-serif;
+  color: #333;
+  background: #f5f5f5;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p, dl, dd { margin: 0; }
+input, select, textarea, button { font: inherit; }
+a { color: var(--plum); }
+:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 12px 26px;
+  background: white;
+  border-bottom: 1px solid #eee;
+}
+.brand, .user { display: flex; align-items: center; gap: 10px; }
+.brand { text-decoration: none; }
+.logo-box, .avatar { display: grid; place-items: center; background: var(--plum); color: white; }
+.logo-box { width: 38px; height: 38px; border-radius: 8px; font-size: 18px; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; font-size: 13px; font-weight: 700; }
+.brand-text .name { display: block; color: var(--heading); font-size: 15px; font-weight: 700; }
+.brand-text .sub, .user .name { display: block; color: var(--muted); font-size: 11px; }
+.user .info { text-align: right; font-size: 12px; }
+.user .role { font-weight: 600; }
+.user-menu { position: relative; }
+.user-menu summary { cursor: pointer; list-style: none; }
+.user-menu-dropdown { position: absolute; right: 0; min-width: 140px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; background: white; }
+.layout { display: flex; min-height: calc(100vh - 63px); }
+.sidebar { flex: 0 0 190px; padding: 22px 0; background: white; border-right: 1px solid #eee; }
+.sidebar a { display: block; padding: 12px 22px; border-left: 3px solid transparent; color: #666; font-size: 13.5px; text-decoration: none; }
+.sidebar a:hover { background: #faf5f7; }
+.sidebar a.active { border-color: var(--plum); background: var(--tint); color: var(--heading); font-weight: 600; }
+.main { flex: 1; min-width: 0; padding: 26px 32px 40px; }
+h1 { color: var(--heading); font-size: 22px; line-height: 1.25; }
+h2 { margin-bottom: 16px; color: var(--heading); font-size: 16px; }
+.page-header, .subtitle { margin-bottom: 22px; }
+.page-header:has(> .btn), .po-section-heading, .pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.page-header p, .subtitle { margin-top: 4px; color: var(--muted); font-size: 12.5px; }
+.back, .breadcrumb a { display: inline-block; margin-bottom: 14px; font-size: 13px; }
+.card { margin-bottom: 18px; padding: 22px 24px; background: white; border: 1px solid #eee; border-radius: 10px; box-shadow: 0 1px 3px #00000008; }
+.toolbar, .date-range, .form-actions, div.actions, .page-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; }
+.toolbar { margin-bottom: 18px; }
+.toolbar label:has(input[type="search"]), .toolbar > .search { flex: 1 1 190px; }
+label, .filter-group, dt, .detail-label { color: #555; font-size: 12px; font-weight: 600; }
+input:not([type="hidden"]), select, textarea {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px 10px;
+  border: 1px solid #dcdcdc;
+  border-radius: 6px;
+  background: #fafafa;
+  color: #333;
+  font: 400 13px "Segoe UI", Arial, sans-serif;
+}
+input:not([type="hidden"]), select, .btn { min-height: 36px; }
+.date-range input { width: auto; }
+textarea { min-height: 72px; resize: vertical; }
+.required, .warning { color: #992e44; }
+.btn, .page-button, .remove-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn-primary, .page-button.active { background: var(--plum); color: white; }
+.btn-primary:hover { background: var(--heading); }
+.btn-light, .page-button { border-color: #dfd3d8; background: white; color: var(--plum); }
+.btn-light:hover { background: var(--tint); }
+.btn-danger, .remove-item { background: #fae7e9; color: #a22636; }
+.btn-danger:hover, .remove-item:hover { background: #f5d5da; }
+button:disabled { opacity: .5; cursor: default; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { padding: 12px 10px; text-align: left; }
+th { background: var(--tint); color: var(--heading); font-size: 12px; white-space: nowrap; }
+td { border-bottom: 1px solid #eee; }
+tbody tr:hover { background: #fcfafb; }
+.order-id, td.actions, .order-table td:nth-child(3), .order-table td:nth-child(4) { white-space: nowrap; }
+.order-id, tfoot { font-weight: 600; color: var(--heading); }
+td.actions .btn { min-height: 30px; padding: 4px 8px; }
+td.actions .btn + .btn { margin-left: 3px; }
+.action-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.status { display: inline-block; padding: 4px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+.status-pending { background: #fff0d1; color: #805600; }
+.status-processing { background: #e9f0fb; color: #37588a; }
+.status-ordered { background: #f0e9f6; color: #694783; }
+.status-received, .message.success { background: #e5f3e7; color: #326742; }
+.status-cancelled, .message { background: #fae7e9; color: #923849; }
+.empty, .item-empty { padding: 24px; text-align: center; color: var(--muted); }
+.pagination { margin-top: 16px; font-size: 12px; color: var(--muted); }
+.page-controls { gap: 4px; }
+.page-button { min-width: 30px; padding: 5px 8px; }
+.message { display: none; padding: 12px 16px; margin-bottom: 16px; border-radius: 6px; }
+.message.visible { display: block; }
+.form-grid, .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; }
+.wide, .remarks, .remarks-group { grid-column: 1 / -1; }
+.detail-value, dd { display: block; margin-top: 4px; overflow-wrap: anywhere; }
+.po-section-heading, .item-entry { margin-bottom: 16px; }
+.po-section-heading h2 { margin: 0; }
+.item-entry, .po-item-row { display: grid; grid-template-columns: minmax(145px, 2fr) repeat(3, minmax(75px, 1fr)) auto; align-items: end; gap: 12px; }
+.po-item-row + .po-item-row, .order-total { border-top: 1px solid #eee; margin-top: 14px; padding-top: 14px; }
+.form-actions, div.actions { justify-content: flex-end; }
+.order-summary { margin: 14px 0 20px; overflow-wrap: anywhere; }
+.order-total { text-align: right; }
+.order-total output { margin-left: 12px; color: var(--heading); font-weight: 700; }
+
+@media (max-width: 960px) {
+  .item-entry, .po-item-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .item-entry > button, .po-item-row > button { justify-self: start; }
+}
+@media (max-width: 760px) {
+  .navbar { padding: 10px 16px; }
+  .layout { display: block; }
+  .sidebar { display: flex; flex-wrap: wrap; padding: 4px 8px; border: 0; border-bottom: 1px solid #eee; }
+  .sidebar a { padding: 8px 10px; border-left: 0; border-bottom: 2px solid transparent; font-size: 12px; }
+  .main { padding: 20px 16px; }
+  .card { padding: 16px; }
+}
+@media (max-width: 480px) {
+  .toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toolbar label:has(input[type="search"]), .toolbar > .search, .date-group { grid-column: 1 / -1; }
+  .date-range { flex-wrap: nowrap; }
+  .date-range input { flex: 1; width: 0; }
+  .item-entry > :first-child, .po-item-row > :first-child { grid-column: 1 / -1; }
+}
 </style>
 </head>
 <body>
@@ -97,13 +167,13 @@
   <div class="user"><div class="avatar">A</div><div class="info"><div class="role">Administrator</div><div class="name">Admin</div></div></div>
 </div>
 <div class="layout">
-  <aside class="sidebar">
-    <a href="admin_dashboard.html">Dashboard</a>
+  <nav class="sidebar" aria-label="Main navigation">
+    <a href="admin_dashboard.php">Dashboard</a>
     <a href="admin_ingredient.php">Ingredient Stock</a>
-    <a href="supplier.html">Supplier</a>
+    <a href="supplier.php">Supplier</a>
     <a href="admin_purchase_orders.html" class="active" aria-current="page">Purchase Order</a>
-    <a href="admin_catalog.html">Product Catalog</a>
-  </aside>
+    <a href="admin_catalog.php">Product Catalog</a>
+  </nav>
   <main class="main">
     <div class="breadcrumb"><a href="admin_purchase_orders.html">&larr; Back to Purchase Order List</a></div>
     <header class="page-header"><h1 id="pageTitle">Create Purchase Order</h1><p id="pageDescription">Select a supplier, schedule delivery, and add ingredient quantities and prices.</p></header>
