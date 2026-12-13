@@ -1,4 +1,4 @@
-```php
+
 <?php
 include "db.php";
 
@@ -39,7 +39,7 @@ $conn->close();
 
     <title>SweetBites - Delete Supplier</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Style/style.css">
 </head>
 
 <body>
@@ -82,7 +82,6 @@ $conn->close();
 
     </aside>
 
-
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
@@ -102,7 +101,6 @@ $conn->close();
                 </div>
             </div>
         </header>
-
 
         <!-- CONFIRMATION CONTENT -->
         <section class="content">
@@ -169,4 +167,3 @@ $conn->close();
 
 </body>
 </html>
-```

@@ -1,8 +1,8 @@
-```php
+
 <?php
 include "db.php";
 
-// Get the supplier ID from the URL
+// Get supplier ID from URL
 if (!isset($_GET['id']) || !filter_var($_GET['id'], FILTER_VALIDATE_INT)) {
     header("Location: supplier.php");
     exit();
@@ -10,7 +10,7 @@ if (!isset($_GET['id']) || !filter_var($_GET['id'], FILTER_VALIDATE_INT)) {
 
 $id = (int) $_GET['id'];
 
-// Retrieve the selected supplier
+// Retrieve selected supplier
 $sql = "SELECT * FROM supplier WHERE supplier_id = ?";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("i", $id);
@@ -21,12 +21,14 @@ $supplier = $result->fetch_assoc();
 
 $stmt->close();
 
-// Redirect if the supplier does not exist
+// Redirect if supplier does not exist
 if (!$supplier) {
     $conn->close();
     header("Location: supplier.php");
     exit();
 }
+
+$conn->close();
 ?>
 
 <!DOCTYPE html>
@@ -37,8 +39,8 @@ if (!$supplier) {
 
     <title>SweetBites - Edit Supplier</title>
 
-    <!-- Connect the CSS file -->
-    <link rel="stylesheet" href="style.css">
+    <!-- Connect SweetBites Stylesheet -->
+    <link rel="stylesheet" href="Style/style.css">
 </head>
 
 <body>
@@ -78,14 +80,13 @@ if (!$supplier) {
                 Purchasing Order
             </a>
 
-            <a href="#" class="nav-item">
+            <a href="admin_catalog.php" class="nav-item">
                 <span>🎂</span>
                 Product Catalog
             </a>
         </nav>
 
     </aside>
-
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
@@ -109,7 +110,6 @@ if (!$supplier) {
 
         </header>
 
-
         <!-- PAGE CONTENT -->
         <section class="content">
 
@@ -119,7 +119,6 @@ if (!$supplier) {
                     <p>Make changes to the supplier information below.</p>
                 </div>
             </div>
-
 
             <!-- EDIT SUPPLIER FORM -->
             <div class="form-card">
@@ -147,7 +146,6 @@ if (!$supplier) {
                         >
                     </div>
 
-
                     <!-- CONTACT PERSON -->
                     <div class="form-group">
                         <label for="contact_person">Contact Person</label>
@@ -161,7 +159,6 @@ if (!$supplier) {
                             maxlength="100"
                         >
                     </div>
-
 
                     <!-- PHONE -->
                     <div class="form-group">
@@ -177,7 +174,6 @@ if (!$supplier) {
                         >
                     </div>
 
-
                     <!-- EMAIL -->
                     <div class="form-group">
                         <label for="email">Email Address</label>
@@ -192,7 +188,6 @@ if (!$supplier) {
                         >
                     </div>
 
-
                     <!-- ADDRESS -->
                     <div class="form-group">
                         <label for="address">Address</label>
@@ -205,12 +200,12 @@ if (!$supplier) {
                         ><?php echo htmlspecialchars($supplier['address'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
                     </div>
 
-
                     <!-- STATUS -->
                     <div class="form-group">
                         <label for="status">Supplier Status *</label>
 
                         <select id="status" name="status" required>
+
                             <option value="Active"
                                 <?php echo (($supplier['status'] ?? '') === 'Active') ? 'selected' : ''; ?>>
                                 Active
@@ -220,9 +215,9 @@ if (!$supplier) {
                                 <?php echo (($supplier['status'] ?? '') === 'Inactive') ? 'selected' : ''; ?>>
                                 Inactive
                             </option>
+
                         </select>
                     </div>
-
 
                     <!-- FORM BUTTONS -->
                     <div class="form-buttons">
@@ -249,4 +244,3 @@ if (!$supplier) {
 
 </body>
 </html>
-```
