@@ -1,3 +1,358 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product Catalog - SweetBites</title>
+<link rel="stylesheet" href="Style/admin_style.css">
+<style>
+  .toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 200;
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: #32804a;
+    color: white;
+    font-size: 13px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  }
+
+  .toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <a href="#">Dashboard</a>
+    <a href="#">Ingredient Stock</a>
+    <a href="#">Supplier</a>
+    <a href="admin_purchase_orders.php">Purchase Order</a>
+    <a href="admin_catalog.html" class="active">Product Catalog</a>
+=======
+    <div class="logo">
+      <div class="logo-icon">🎂</div>
+      <div>
+        <h2>SweetBites</h2>
+        <p>Inventory System</p>
+      </div>
+    </div>
+    
+    <nav>
+      <a href="admin_dashboard.html" class="nav-item">
+        <span>📊</span> Dashboard
+      </a>
+      <a href="#" class="nav-item">
+        <span>📦</span> Ingredient Stock
+      </a>
+      <a href="supplier.html" class="nav-item">
+        <span>🚚</span> Supplier
+      </a>
+      <a href="#" class="nav-item">
+        <span>📋</span> Purchasing Order
+      </a>
+      <a href="admin_catalog.html" class="nav-item active">
+        <span>🍰</span> Product Catalog
+      </a>
+    </nav>
+
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div>
+        <h1>Product Catalog</h1>
+      </div>
+      <div class="admin-profile">
+        <div class="profile-circle">A</div>
+        <div>
+          <strong>Administrator</strong>
+          <small>Admin</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page Content -->
+    <div class="content">
+
+      <!-- Page Header with Title and Add Button -->
+      <div class="page-header">
+        <div>
+          <h2>Cake List</h2>
+        </div>
+        <a class="add-button" href="admin_create_cake.html">+ Add New Cake</a>
+      </div>
+
+      <!-- Search Section -->
+      <div class="search-section">
+        <input type="text" placeholder="Search cakes by name, flavor, or category...">
+        <span class="search-icon">🔍</span>
+      </div>
+
+      <!-- Catalog Grid (Using supplier grid style format for layout consistency) -->
+      <div class="supplier-grid">
+
+        <!-- Card 1 -->
+        <div class="supplier-card cake-card">
+          <div class="card-top">
+            <div class="supplier-avatar" style="background:#f7f0f3; color:#6e2c4a; overflow:hidden; padding:0;">
+              <img src="Images/choco_fudge.jpg" alt="Chocolate Fudge Cake" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="supplier-title">
+              <h3>Chocolate Fudge Cake</h3>
+              <span class="supplier-label">Birthday Cake</span>
+            </div>
+            <span class="status active">AVAILABLE</span>
+          </div>
+
+          <div class="supplier-details">
+            <div class="detail">
+              <div class="detail-icon">📝</div>
+              <div>
+                <small>Description</small>
+                <p>Rich, moist chocolate sponge layered with velvety fudge frosting.</p>
+              </div>
+            </div>
+            <div class="detail">
+              <div class="detail-icon">💲</div>
+              <div>
+                <small>Price & Size</small>
+                <p><strong>RM 89.00</strong> (Medium)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="edit-button" onclick="openModal()" style="border:none; cursor:pointer;">View</button>
+            <a href="admin_edit_catalog.html" class="edit-button">Edit</a>
+            <button class="delete-button" onclick="openDeleteModal(this)" style="border:none; cursor:pointer;">Delete</button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="supplier-card cake-card">
+          <div class="card-top">
+            <div class="supplier-avatar" style="background:#f7f0f3; color:#6e2c4a; overflow:hidden; padding:0;">
+              <img src="Images/vanilla_rose.jpg" alt="Vanilla Rose Wedding Cake" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="supplier-title">
+              <h3>Vanilla Rose Wedding Cake</h3>
+              <span class="supplier-label">Wedding Cake</span>
+            </div>
+            <span class="status active">AVAILABLE</span>
+          </div>
+
+          <div class="supplier-details">
+            <div class="detail">
+              <div class="detail-icon">📝</div>
+              <div>
+                <small>Description</small>
+                <p>A vanilla sponge with rose buttercream and edible gold accents.</p>
+              </div>
+            </div>
+            <div class="detail">
+              <div class="detail-icon">💲</div>
+              <div>
+                <small>Price & Size</small>
+                <p><strong>RM 90.00</strong> (Large)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="edit-button" onclick="openModal()" style="border:none; cursor:pointer;">View</button>
+            <a href="admin_edit_catalog.html" class="edit-button">Edit</a>
+            <button class="delete-button" onclick="openDeleteModal(this)" style="border:none; cursor:pointer;">Delete</button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="supplier-card cake-card">
+          <div class="card-top">
+            <div class="supplier-avatar" style="background:#f7f0f3; color:#6e2c4a; overflow:hidden; padding:0;">
+              <img src="Images/strawberry_cheese.jpg" alt="Strawberry Cheesecake" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="supplier-title">
+              <h3>Strawberry Cheesecake</h3>
+              <span class="supplier-label">Cheesecake</span>
+            </div>
+            <span class="status" style="background-color: #fef0cd; color: #8a6d0b;">PRE-ORDER</span>
+          </div>
+
+          <div class="supplier-details">
+            <div class="detail">
+              <div class="detail-icon">📝</div>
+              <div>
+                <small>Description</small>
+                <p>Creamy baked cheesecake topped with fresh strawberry compote.</p>
+              </div>
+            </div>
+            <div class="detail">
+              <div class="detail-icon">💲</div>
+              <div>
+                <small>Price & Size</small>
+                <p><strong>RM 120.00</strong> (Medium)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="edit-button" onclick="openModal()" style="border:none; cursor:pointer;">View</button>
+            <a href="admin_edit_catalog.html" class="edit-button">Edit</a>
+            <button class="delete-button" onclick="openDeleteModal(this)" style="border:none; cursor:pointer;">Delete</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ---------- Detail View Modal ---------- -->
+<div class="modal-overlay" id="detailModal" style="display:none; position:fixed; inset:0; background:rgba(74,31,51,0.4); z-index:100; align-items:center; justify-content:center; padding:20px;">
+  <div class="modal" style="background:white; border-radius:12px; max-width:560px; width:100%; max-height:90vh; overflow:auto; box-shadow:0 20px 60px rgba(74,31,51,0.25);">
+
+    <div class="modal-header" style="background:#F7F0F3; padding:16px 22px; display:flex; justify-content:space-between; align-items:center; border-radius:12px 12px 0 0; border-bottom:1px solid #EDE3E7;">
+      <h3 style="font-size:15px; font-weight:700; color:#6E2C4A; margin:0;">Cake Details</h3>
+      <button class="modal-close" onclick="closeModal()" style="background:transparent; border:none; color:#6E2C4A; font-size:22px; cursor:pointer; line-height:1;">&times;</button>
+    </div>
+
+    <div class="modal-body" style="padding:20px 22px;">
+      <div class="modal-cake-image" style="height:170px; background:linear-gradient(135deg, #F7F0F3, #EDE3E7); border-radius:10px; margin-bottom:18px; overflow:hidden;">
+        <img src="Images/choco_fudge.jpg" alt="Chocolate Fudge Cake" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+
+      <div class="detail-row" style="display:flex; padding:10px 0; border-bottom:1px solid #F2F2F2; font-size:12.5px;">
+        <div class="detail-label" style="width:145px; color:#999; font-weight:600;">Cake Name</div>
+        <div class="detail-value" style="color:#333; flex:1;">Chocolate Fudge Cake</div>
+      </div>
+      <div class="detail-row" style="display:flex; padding:10px 0; border-bottom:1px solid #F2F2F2; font-size:12.5px;">
+        <div class="detail-label" style="width:145px; color:#999; font-weight:600;">Category</div>
+        <div class="detail-value" style="color:#333; flex:1;">Birthday Cake</div>
+      </div>
+      <div class="detail-row" style="display:flex; padding:10px 0; border-bottom:1px solid #F2F2F2; font-size:12.5px;">
+        <div class="detail-label" style="width:145px; color:#999; font-weight:600;">Flavor</div>
+        <div class="detail-value" style="color:#333; flex:1;">Chocolate</div>
+      </div>
+      <div class="detail-row" style="display:flex; padding:10px 0; border-bottom:1px solid #F2F2F2; font-size:12.5px;">
+        <div class="detail-label" style="width:145px; color:#999; font-weight:600;">Size</div>
+        <div class="detail-value" style="color:#333; flex:1;">Medium</div>
+      </div>
+      <div class="detail-row" style="display:flex; padding:10px 0; border-bottom:1px solid #F2F2F2; font-size:12.5px;">
+        <div class="detail-label" style="width:145px; color:#999; font-weight:600;">Description</div>
+        <div class="detail-value" style="color:#333; flex:1;">Rich, moist chocolate sponge layered with velvety fudge frosting and topped with chocolate shavings.</div>
+      </div>
+      <div class="detail-row" style="display:flex; padding:10px 0; border-bottom:1px solid #F2F2F2; font-size:12.5px;">
+        <div class="detail-label" style="width:145px; color:#999; font-weight:600;">Availability</div>
+        <div class="detail-value" style="color:#333; flex:1;">
+          <span class="status active" style="display:inline-block;">AVAILABLE</span>
+        </div>
+      </div>
+      <div class="detail-row" style="display:flex; padding:10px 0; border-bottom:1px solid #F2F2F2; font-size:12.5px;">
+        <div class="detail-label" style="width:145px; color:#999; font-weight:600;">Stock Quantity</div>
+        <div class="detail-value" style="color:#333; flex:1;">18</div>
+      </div>
+      <div class="detail-row" style="display:flex; padding:10px 0; font-size:12.5px;">
+        <div class="detail-label" style="width:145px; color:#999; font-weight:600;">Price</div>
+        <div class="detail-value price" style="color:#71354c; font-weight:700; font-size:15px; flex:1;">RM 89.00</div>
+      </div>
+    </div>
+
+    <div class="modal-footer" style="padding:14px 22px 20px; display:flex; justify-content:flex-end; gap:10px; border-top:1px solid #F2F2F2;">
+      <button class="cancel-button" onclick="closeModal()" style="cursor:pointer;">Close</button>
+      <button class="save-button" style="cursor:pointer;">Edit Cake</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ---------- Delete Confirmation Modal ---------- -->
+<div class="modal-overlay" id="deleteModal" style="display:none; position:fixed; inset:0; background:rgba(74,31,51,0.4); z-index:100; align-items:center; justify-content:center; padding:20px;">
+  <div class="modal" style="background:white; border-radius:12px; max-width: 400px; width:100%; text-align: center; box-shadow:0 20px 60px rgba(74,31,51,0.25);">
+    <div class="modal-body" style="padding: 30px 24px;">
+      <p style="font-size: 14.5px; font-weight: 600; color: #333; margin-bottom: 24px; line-height: 1.5;" id="deleteMessage">
+        Are you sure to delete this cake from the Product Catalog?
+      </p>
+      <div style="display: flex; gap: 10px; flex-direction: column;">
+        <button onclick="confirmDelete()" class="delete-button" style="padding: 10px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12.5px; border:none; background-color: #f0b2bc; color: #71354c;">Delete</button>
+        <button onclick="closeDeleteModal()" class="cancel-button" style="padding: 10px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12.5px; border:none;">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="deleteToast" role="status" aria-live="polite">Cake has been deleted successfully</div>
+
+<script>
+  function openModal() {
+    document.getElementById('detailModal').style.display = 'flex';
+  }
+  function closeModal() {
+    document.getElementById('detailModal').style.display = 'none';
+  }
+  document.getElementById('detailModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // Delete Modal Logic
+  let cardToDelete = null;
+  let toastTimeout;
+
+  function openDeleteModal(button) {
+    const card = button.closest('.supplier-card');
+    cardToDelete = card;
+    const cakeName = card.querySelector('h3').innerText;
+    document.getElementById('deleteMessage').innerHTML = `Are you sure to delete<br><strong>${cakeName}</strong><br>from the Product Catalog?`;
+    document.getElementById('deleteModal').style.display = 'flex';
+  }
+
+  function closeDeleteModal() {
+    document.getElementById('deleteModal').style.display = 'none';
+    cardToDelete = null;
+  }
+
+  function confirmDelete() {
+    if (cardToDelete) {
+      cardToDelete.remove();
+      closeDeleteModal();
+      showDeleteToast();
+    }
+  }
+
+  function showDeleteToast() {
+    const toast = document.getElementById('deleteToast');
+    toast.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  document.getElementById('deleteModal').addEventListener('click', function(e) {
+    if (e.target === this) closeDeleteModal();
+  });
+</script>
+
+</body>
+</html>
+=======
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -818,3 +1173,4 @@
 
 </body>
 </html>
+>>>>>>> origin/main

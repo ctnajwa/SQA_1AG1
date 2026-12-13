@@ -1,3 +1,203 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add New Cake - SweetBites</title>
+<link rel="stylesheet" href="Style/admin_style.css">
+<style>
+  /* Additional fine-tuning for grid layout alignment */
+  .form-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 1000px) {
+    .form-container { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <a href="#">Dashboard</a>
+    <a href="#">Ingredient Stock</a>
+    <a href="#">Supplier</a>
+    <a href="admin_purchase_orders.php">Purchase Order</a>
+    <a href="admin_catalog.html" class="active">Product Catalog</a>
+=======
+    <div class="logo">
+      <div class="logo-icon">🎂</div>
+      <div>
+        <h2>SweetBites</h2>
+        <p>Inventory System</p>
+      </div>
+    </div>
+    
+    <nav>
+      <a href="admin_dashboard.html" class="nav-item">
+        <span>📊</span> Dashboard
+      </a>
+      <a href="#" class="nav-item">
+        <span>📦</span> Ingredient Stock
+      </a>
+      <a href="supplier.html" class="nav-item">
+        <span>🚚</span> Supplier
+      </a>
+      <a href="#" class="nav-item">
+        <span>📋</span> Purchasing Order
+      </a>
+      <a href="admin_catalog.html" class="nav-item active">
+        <span>🍰</span> Product Catalog
+      </a>
+    </nav>
+
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div>
+        <h1>Add New Cake</h1>
+      </div>
+      <div class="admin-profile">
+        <div class="profile-circle">A</div>
+        <div>
+          <strong>Administrator</strong>
+          <small>Admin</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page Content -->
+    <div class="content">
+
+      <!-- Breadcrumb -->
+      <div style="font-size: 12.5px; color: #999; margin-bottom: 20px;">
+        <a href="admin_catalog.html" style="color: #71354c; text-decoration: none;">Product Catalog</a> &nbsp;&gt;&nbsp;
+        <span style="color: #333;">Add New Cake</span>
+      </div>
+
+      <!-- Form Container -->
+      <form class="form-container" onsubmit="event.preventDefault(); alert('Cake has been successfully saved!'); window.location.href='admin_catalog.html';">
+
+        <!-- LEFT: Cake Information -->
+        <div class="form-card" style="max-width: 100%;">
+          <h2 style="color: #71354c; font-size: 18px; margin-bottom: 5px;">Cake Information</h2>
+          <br>
+
+          <div class="form-group">
+            <label>Cake Name <span style="color: #b84d4d;">*</span></label>
+            <input type="text" placeholder="e.g. Chocolate Fudge Cake" required>
+          </div>
+
+          <div class="form-group">
+            <label>Category <span style="color: #b84d4d;">*</span></label>
+            <select required>
+              <option value="">-- Select Category --</option>
+              <option>Birthday Cake</option>
+              <option>Wedding Cake</option>
+              <option>Cupcake</option>
+              <option>Custom Cake</option>
+              <option>Cheesecake</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Description <span style="color: #b84d4d;">*</span></label>
+            <textarea placeholder="Describe the cake ..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Flavor <span style="color: #b84d4d;">*</span></label>
+            <input type="text" placeholder="e.g. Vanilla, Chocolate, Red Velvet" required>
+          </div>
+
+          <div class="form-group">
+            <label>Size <span style="color: #b84d4d;">*</span></label>
+            <div style="display: flex; gap: 15px; margin-top: 8px;">
+              <label style="font-weight: normal; font-size: 13px; color: #5b464d; cursor: pointer;"><input type="radio" name="size" required> Small</label>
+              <label style="font-weight: normal; font-size: 13px; color: #5b464d; cursor: pointer;"><input type="radio" name="size"> Medium</label>
+              <label style="font-weight: normal; font-size: 13px; color: #5b464d; cursor: pointer;"><input type="radio" name="size"> Large</label>
+              <label style="font-weight: normal; font-size: 13px; color: #5b464d; cursor: pointer;"><input type="radio" name="size"> Custom</label>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Availability Status <span style="color: #b84d4d;">*</span></label>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+              <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; font-size: 13px; color: #5b464d; cursor: pointer;">
+                <input type="radio" name="status" checked>
+                <span style="width: 8px; height: 8px; background: #32804a; border-radius: 50%; display: inline-block;"></span> Available
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; font-size: 13px; color: #5b464d; cursor: pointer;">
+                <input type="radio" name="status">
+                <span style="width: 8px; height: 8px; background: #b84d4d; border-radius: 50%; display: inline-block;"></span> Out of Stock
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; font-size: 13px; color: #5b464d; cursor: pointer;">
+                <input type="radio" name="status">
+                <span style="width: 8px; height: 8px; background: #f0ad4e; border-radius: 50%; display: inline-block;"></span> Pre-Order
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Image + Pricing -->
+        <div>
+          <div class="form-card" style="max-width: 100%; margin-bottom: 20px;">
+            <h2 style="color: #71354c; font-size: 18px; margin-bottom: 5px;">Cake Image</h2>
+            <p style="color: #999; font-size: 12px; margin-bottom: 20px;">Upload a photo of the cake</p>
+            
+            <div style="border: 2px dashed #ead6dc; border-radius: 8px; padding: 25px; text-align: center; background: #fffafa; cursor: pointer;">
+              <div style="font-weight: bold; color: #71354c; font-size: 13px; margin-bottom: 4px;">+ Upload Image</div>
+              <div style="font-size: 11px; color: #999;">Drag & drop or click to browse</div>
+              <div style="font-size: 11px; color: #999; margin-top: 4px;">JPG, PNG • Max 5MB</div>
+            </div>
+          </div>
+
+          <div class="form-card" style="max-width: 100%;">
+            <h2 style="color: #71354c; font-size: 18px; margin-bottom: 5px;">Pricing &amp; Stock</h2>
+
+            <div class="form-group">
+              <label>Price (RM) <span style="color: #b84d4d;">*</span></label>
+              <input type="number" placeholder="0.00" min="0" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+              <label>Stock Quantity <span style="color: #b84d4d;">*</span></label>
+              <input type="number" placeholder="0" min="0" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Discount (%) <span style="color:#999; font-weight:400;">(Optional)</span></label>
+              <input type="number" placeholder="0" min="0" max="100">
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="form-actions" style="grid-column: 1 / -1;">
+          <a class="cancel-button" href="admin_catalog.html">Cancel</a>
+          <button type="submit" class="save-button">Save Cake</button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
+=======
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -487,3 +687,4 @@
 
 </body>
 </html>
+>>>>>>> origin/main
