@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $action = $_GET['action'] ?? '';
-if (!in_array($action, ['save', 'delete'], true)) {
+if (!in_array($action, ['save', 'delete', 'waste', 'history'], true)) {
     ingredient_reply(400, ['success' => false, 'message' => 'Unknown ingredient action.']);
 }
 
@@ -54,11 +54,20 @@ try {
         ingredient_reply(400, ['success' => false, 'message' => 'Expected a JSON object.']);
     }
 
+    if (in_array($action, ['waste', 'history'], true)) {
+        if (strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '')[0])) !== 'application/json') {
+            ingredient_reply(415, ['success' => false, 'message' => 'JSON required.']);
+        }
+        require_once __DIR__ . '/ingredient_wastage.php';
+    }
+
     // Reject invalid requests BEFORE contacting MySQL.
     if ($action === 'save') {
         $value = validate_ingredient_payload($input);
         $rawId = $input['id'] ?? null;
         $id = ($rawId === null || $rawId === '') ? null : ingredient_positive_id($rawId);
+    } elseif ($action === 'history') {
+        $before = isset($input['before']) ? ingredient_positive_id($input['before']) : 0;
     } else {
         $id = ingredient_positive_id($input['id'] ?? null);
     }
@@ -81,6 +90,14 @@ try {
         ingredient_reply(200, ['success' => true, 'ingredient' => $saved]);
     }
 
+    if ($action === 'history') {
+        ingredient_reply(200, ['success' => true] + wastage_history($conn, $before));
+    }
+    if ($action === 'waste') {
+        $saved = record_wastage($conn, $id, $input);
+        ingredient_reply(200, ['success' => true, 'ingredient' => $saved]);
+    }
+
     if (!ingredient_delete($conn, $id)) {
         ingredient_reply(404, ['success' => false, 'message' => 'Ingredient not found.']);
     }
@@ -91,10 +108,15 @@ try {
         'field' => $error->field,
         'message' => $error->getMessage(),
     ]);
+} catch (DomainException $error) {
+    ingredient_reply(409, ['success' => false, 'message' => $error->getMessage()]);
 } catch (JsonException $error) {
     ingredient_reply(400, ['success' => false, 'message' => 'Malformed JSON request.']);
 } catch (mysqli_sql_exception $error) {
     error_log('Ingredient DB error: ' . $error->getMessage());
+    if ($error->getCode() === 1146 && in_array($action, ['history', 'waste'], true)) {
+        ingredient_reply(503, ['success' => false, 'message' => 'Wastage is not set up. Import ingredient_wastage.sql first.']);
+    }
     if ($error->getCode() === 1062) {
         ingredient_reply(409, [
             'success' => false, 'field' => 'name',

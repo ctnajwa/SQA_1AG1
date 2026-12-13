@@ -567,6 +567,18 @@ $conn->close();
                 padding-top: 20px;
             }
         }
+        [hidden] { display:none !important; }
+        .stock-tabs { display:flex; gap:8px; margin-bottom:16px; }
+        .stock-tabs button[aria-pressed="true"] { background:#6E2C4A; color:#fff; }
+        #disposal { width:min(420px,94vw); margin:auto; border:0; border-radius:14px; padding:24px; color:#442135; }
+        #disposal::backdrop { background:rgba(35,16,27,.45); }
+        #disposal p, #historyStatus { margin:14px 0; line-height:1.5; font-size:14px; }
+        #disposal input { margin:8px 0 16px; width:100%; }
+        #disposal label { font-size:13px; }
+        #wasteError { color:#ac1816; }
+        #historyPanel td { white-space:normal; overflow-wrap:anywhere; }
+        #historyPanel { padding-bottom:16px; }
+        #historyStatus, #moreHistory { margin-left:20px; }
     </style>
 </head>
 
@@ -614,7 +626,23 @@ $conn->close();
                 <p>Manage your SweetBites ingredients</p>
             </div>
 
-            <section class="card">
+            <nav class="stock-tabs" aria-label="Ingredient views">
+                <button class="btn-primary" id="stockTab" aria-pressed="true" onclick="switchStock(false)">Ingredient Stock</button>
+                <button class="btn-primary" id="historyTab" aria-pressed="false" onclick="switchStock(true)">Wastage History</button>
+            </nav>
+            <section class="card" id="historyPanel" hidden>
+                <div class="card-header"><h2>Wastage History</h2><p>Expired stock disposed of, newest first</p></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Ingredient</th><th>Quantity disposed</th><th>Expiry date</th>
+                            <th>Disposal date</th><th>Reason</th><th>Remarks</th></tr></thead>
+                        <tbody id="wasteRows"></tbody>
+                    </table>
+                </div>
+                <p role="status" id="historyStatus"></p>
+                <button id="moreHistory" class="btn-primary" onclick="loadHistory()" hidden>Show older records</button>
+            </section>
+            <section class="card" id="stockPanel">
                 <div class="card-header">
                     <h2>Ingredient List</h2>
                     <p>View and manage ingredient inventory</p>
@@ -681,6 +709,20 @@ $conn->close();
         </main>
     </div>
 
+    <dialog id="disposal" aria-labelledby="disposalTitle">
+        <form id="disposalForm">
+            <h3 id="disposalTitle">Record Wastage</h3>
+            <p id="disposalText"></p>
+            <p>Confirm only after disposing of the full balance. The quantity will become 0 and the ingredient will stay in the list.</p>
+            <label for="wasteRemarks">Remarks (optional)</label>
+            <input id="wasteRemarks" maxlength="255" autocomplete="off">
+            <div role="alert" id="wasteError"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" id="cancelWaste" autofocus>Cancel</button>
+                <button type="submit" class="btn-delete" id="confirmWaste">Confirm Disposal</button>
+            </div>
+        </form>
+    </dialog>
     <!-- Add and edit popup form -->
     <div class="modal-overlay" id="ingredientModal">
         <div class="modal">
@@ -931,6 +973,9 @@ $conn->close();
 
 
 
+                            ${status === "Expired" && Number(item.quantity) > 0 ? `
+                                <button type="button" class="btn-primary" onclick="askWaste(${id})">Record Wastage</button>
+                            ` : ""}
                             ${status === "Low Stock" ? `
                                 <button type="button"
                                     class="btn-delete"
@@ -963,6 +1008,78 @@ $conn->close();
                 ingredients.filter(
                     item => getStatus(item) === "Expired"
                 ).length;
+        }
+
+        const disposal = document.getElementById("disposal");
+        const confirmWaste = document.getElementById("confirmWaste");
+        const cancelWaste = document.getElementById("cancelWaste");
+        let wasteItem;
+        function askWaste(id) {
+            const item = ingredients.find(row => Number(row.id) === id);
+            if (!item || getStatus(item) !== "Expired" || !(item.quantity > 0)) return;
+            wasteItem = {id, name:item.name, quantity:Number(item.quantity).toFixed(2), unit:item.unit, expiry:item.expiry};
+            document.getElementById("disposalText").textContent =
+                `${item.name} • ${item.quantity} ${item.unit} • Expired on ${formatDate(item.expiry)}`;
+            document.getElementById("wasteRemarks").value = "";
+            document.getElementById("wasteError").textContent = "";
+            disposal.showModal();
+        }
+        cancelWaste.onclick = () => disposal.close();
+        disposal.oncancel = event => { if (confirmWaste.disabled) event.preventDefault(); };
+        document.getElementById("disposalForm").onsubmit = async event => {
+            event.preventDefault();
+            if (confirmWaste.disabled) return;
+            confirmWaste.disabled = cancelWaste.disabled = true;
+            try {
+                const remarks = document.getElementById("wasteRemarks").value;
+                const result = await sendIngredientRequest("waste", {...wasteItem, remarks});
+                ingredients = ingredients.map(row => Number(row.id) === wasteItem.id ? result.ingredient : row);
+                renderIngredients();
+                disposal.close();
+                showToast("Wastage recorded. Remaining quantity: 0.");
+            } catch (error) {
+                document.getElementById("wasteError").textContent = error.message;
+            } finally {
+                confirmWaste.disabled = cancelWaste.disabled = false;
+            }
+        };
+
+        let historyRequest = 0;
+        let historyCursor = null;
+        function switchStock(history) {
+            document.getElementById("historyPanel").hidden = !history;
+            document.getElementById("stockPanel").hidden = history;
+            document.getElementById("stockTab").setAttribute("aria-pressed", String(!history));
+            document.getElementById("historyTab").setAttribute("aria-pressed", String(history));
+            if (history) {
+                historyCursor = null;
+                document.getElementById("wasteRows").replaceChildren();
+                loadHistory();
+            }
+        }
+        async function loadHistory() {
+            const request = ++historyRequest;
+            const status = document.getElementById("historyStatus");
+            const more = document.getElementById("moreHistory");
+            const rows = document.getElementById("wasteRows");
+            more.hidden = true;
+            status.textContent = "Loading disposal records…";
+            try {
+                const result = await sendIngredientRequest("history", historyCursor ? {before:historyCursor} : {});
+                if (request !== historyRequest) return;
+                for (const record of result.rows) {
+                    const row = rows.insertRow();
+                    for (const value of [record.ingredient_name, record.quantity_disposed + " " + record.unit,
+                        formatDate(record.expiry_date), formatDate(record.disposal_date), record.reason, record.remarks || "–"]) {
+                        row.insertCell().textContent = value;
+                    }
+                    historyCursor = record.wastage_id;
+                }
+                status.textContent = rows.rows.length ? "" : "No wastage recorded yet.";
+                more.hidden = !result.more;
+            } catch (error) {
+                if (request === historyRequest) status.textContent = error.message;
+            }
         }
 
         /* Open a blank form to add an ingredient */
