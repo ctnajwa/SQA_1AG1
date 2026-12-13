@@ -35,12 +35,12 @@ $result = $conn->query($sql);
         </div>
 
         <nav>
-            <a href="#" class="nav-item">
+            <a href="admin_dashboard.php" class="nav-item">
                 <span>⌂</span>
                 Dashboard
             </a>
 
-            <a href="#" class="nav-item">
+            <a href="admin_ingredient.php" class="nav-item">
                 <span>🥣</span>
                 Ingredient Stock
             </a>
