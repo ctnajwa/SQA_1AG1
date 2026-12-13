@@ -1,4 +1,4 @@
-```php
+
 <?php
 include "db.php";
 
@@ -15,7 +15,7 @@ $result = $conn->query($sql);
 
     <title>SweetBites - Manage Supplier</title>
 
-    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="Style/style.css">
 </head>
 
 <body>
@@ -50,12 +50,12 @@ $result = $conn->query($sql);
                 Supplier
             </a>
 
-            <a href="#" class="nav-item">
+            <a href="admin_purchase_orders.php" class="nav-item">
                 <span>📋</span>
                 Purchasing Order
             </a>
 
-            <a href="#" class="nav-item">
+            <a href="admin_catalog.php" class="nav-item">
                 <span>🎂</span>
                 Product Catalog
             </a>
@@ -278,8 +278,6 @@ $result = $conn->query($sql);
                                     Edit
                                 </a>
 
-
-                                <!-- No JavaScript confirm popup here -->
                                 <a
                                     href="delete_supplier.php?id=<?php
                                         echo (int) $row['supplier_id'];
@@ -328,6 +326,7 @@ $result = $conn->query($sql);
 <!-- SEARCH FUNCTION -->
 <script>
 function searchSupplier() {
+
     const input = document
         .getElementById("searchInput")
         .value
@@ -336,11 +335,13 @@ function searchSupplier() {
     const cards = document.querySelectorAll(".supplier-card");
 
     cards.forEach(function(card) {
+
         const supplierText = card.innerText.toLowerCase();
 
         card.style.display = supplierText.includes(input)
             ? "flex"
             : "none";
+
     });
 }
 </script>
@@ -351,4 +352,3 @@ function searchSupplier() {
 <?php
 $conn->close();
 ?>
-```
