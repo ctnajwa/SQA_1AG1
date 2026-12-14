@@ -1,10 +1,10 @@
 <?php
 // XAMPP defaults: MySQL on localhost:3306, user root, no password.
 // If your MySQL settings differ, change these values here.
-$host = "localhost";
-$user = "root";
-$password = "";
-$database = "cake_shop_inventory";
+$host = "10.26.30.17";
+$user = "bcs3263-1ag1";
+$password = "bcs3263-1ag1";
+$database = "bcs3263-1ag1";
 $port = 3306;
 
 mysqli_report(MYSQLI_REPORT_OFF);
