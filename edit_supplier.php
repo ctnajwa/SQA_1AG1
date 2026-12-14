@@ -77,11 +77,11 @@ button,.btn{border:0;border-radius:5px;padding:11px 18px;font-size:11px;cursor:p
 </div>
 <div class="field">
 <label>Contact Person *</label>
-<input type="text" name="contact_person" required value="<?php echo htmlspecialchars($supplier['contact_person']); ?>">
+<input type="text" name="contact_person" required value="<?php echo htmlspecialchars($supplier['contact_person'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
 </div>
 <div class="field">
 <label>Phone Number *</label>
-<input type="text" name="phone" required value="<?php echo htmlspecialchars($supplier['phone']); ?>">
+<input type="text" name="phone" required value="<?php echo htmlspecialchars($supplier['phone'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
 </div>
 <div class="field">
 <label>Email Address</label>
