@@ -1,199 +1,94 @@
 
+<?php
+?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>SweetBites - Add Supplier</title>
-
-    <!-- SweetBites CSS -->
-    <link rel="stylesheet" href="Style/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Supplier - SweetBites</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f5f5f5;color:#333}
+.header{height:45px;background:white;display:flex;justify-content:space-between;align-items:center;padding:0 22px;border-bottom:1px solid #eee;position:fixed;top:0;width:100%;z-index:2}
+.logo{display:flex;align-items:center;gap:9px;color:#71364f}
+.logo-icon{background:#71364f;color:white;padding:8px;border-radius:7px}
+.logo h3{font-size:14px;margin:0}.logo p{font-size:9px;color:#888;margin:2px 0}
+.admin{display:flex;align-items:center;gap:8px;font-size:11px}
+.avatar{background:#71364f;color:white;width:27px;height:27px;border-radius:50%;display:grid;place-items:center}
+.sidebar{position:fixed;top:45px;left:0;width:143px;height:calc(100vh - 45px);background:white;border-right:1px solid #eee;padding-top:15px}
+.sidebar a{display:block;padding:12px 18px;text-decoration:none;color:#777;font-size:11px;border-left:3px solid transparent}
+.sidebar a:hover,.sidebar a.active{background:#f8f1f4;color:#71364f}
+.sidebar a.active{font-weight:bold;border-left-color:#71364f}
+.main{margin-left:143px;padding:70px 25px 30px}
+.heading{margin-bottom:20px}.heading h2{font-size:18px;color:#71364f;margin:0}.heading p{font-size:10px;color:#888;margin-top:5px}
+.panel{background:white;border-radius:8px;padding:22px;max-width:850px;box-shadow:0 2px 8px #00000008}
+.panel h3{font-size:14px;color:#71364f;margin:0 0 20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:11px;color:#555;font-weight:bold}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:5px;font-size:11px;outline:none;background:white}
+input:focus,textarea:focus,select:focus{border-color:#71364f}
+textarea{height:80px;resize:vertical}
+.buttons{display:flex;gap:9px;margin-top:22px}
+button,.btn{border:0;border-radius:5px;padding:11px 18px;font-size:11px;cursor:pointer;text-decoration:none}
+.primary{background:#71364f;color:white}.secondary{background:white;border:1px solid #ddd;color:#555}
+@media(max-width:650px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.sidebar{width:120px}.main{margin-left:120px}}
+</style>
 </head>
-
 <body>
-
-<div class="dashboard">
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-        <!-- LOGO -->
-        <div class="logo">
-            <div class="logo-icon">🍰</div>
-
-            <div>
-                <h2>SweetBites</h2>
-                <p>Inventory System</p>
-            </div>
-        </div>
-
-        <!-- NAVIGATION -->
-        <nav>
-            <a href="admin_dashboard.php" class="nav-item">
-                <span>⌂</span>
-                Dashboard
-            </a>
-
-            <a href="admin_ingredient.php" class="nav-item">
-                <span>🥣</span>
-                Ingredient Stock
-            </a>
-
-            <a href="supplier.php" class="nav-item active">
-                <span>🚚</span>
-                Supplier
-            </a>
-
-            <a href="admin_purchase_orders.php" class="nav-item">
-                <span>📋</span>
-                Purchasing Order
-            </a>
-
-            <a href="admin_catalog.php" class="nav-item">
-                <span>🎂</span>
-                Product Catalog
-            </a>
-        </nav>
-
-    </aside>
-
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
-
-        <!-- TOP BAR -->
-        <header class="topbar">
-
-            <div>
-                <h1>Add New Supplier</h1>
-                <p>Add supplier information to SweetBites</p>
-            </div>
-
-            <div class="admin-profile">
-                <div class="profile-circle">A</div>
-
-                <div>
-                    <strong>Administrator</strong>
-                    <small>Admin</small>
-                </div>
-            </div>
-
-        </header>
-
-        <!-- CONTENT -->
-        <section class="content">
-
-            <!-- PAGE HEADER -->
-            <div class="page-header">
-                <div>
-                    <h2>Supplier Information</h2>
-                    <p>Enter the details of the new supplier below.</p>
-                </div>
-            </div>
-
-            <!-- FORM CARD -->
-            <div class="form-card">
-
-                <form action="save_supplier.php" method="POST">
-
-                    <!-- SUPPLIER NAME -->
-                    <div class="form-group">
-                        <label for="supplier_name">Supplier Name *</label>
-
-                        <input
-                            type="text"
-                            id="supplier_name"
-                            name="supplier_name"
-                            placeholder="Enter supplier name"
-                            maxlength="100"
-                            required
-                        >
-                    </div>
-
-                    <!-- CONTACT PERSON -->
-                    <div class="form-group">
-                        <label for="contact_person">Contact Person</label>
-
-                        <input
-                            type="text"
-                            id="contact_person"
-                            name="contact_person"
-                            placeholder="Enter contact person"
-                            maxlength="100"
-                        >
-                    </div>
-
-                    <!-- PHONE -->
-                    <div class="form-group">
-                        <label for="phone">Phone Number</label>
-
-                        <input
-                            type="tel"
-                            id="phone"
-                            name="phone"
-                            placeholder="Enter phone number"
-                            maxlength="20"
-                        >
-                    </div>
-
-                    <!-- EMAIL -->
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Enter email address"
-                            maxlength="100"
-                        >
-                    </div>
-
-                    <!-- ADDRESS -->
-                    <div class="form-group">
-                        <label for="address">Address</label>
-
-                        <textarea
-                            id="address"
-                            name="address"
-                            placeholder="Enter supplier address"
-                            rows="4"
-                        ></textarea>
-                    </div>
-
-                    <!-- STATUS -->
-                    <div class="form-group">
-                        <label for="status">Supplier Status *</label>
-
-                        <select id="status" name="status" required>
-                            <option value="Active">Active</option>
-                            <option value="Inactive">Inactive</option>
-                        </select>
-                    </div>
-
-                    <!-- BUTTONS -->
-                    <div class="form-buttons">
-
-                        <a href="supplier.php" class="cancel-button">
-                            Cancel
-                        </a>
-
-                        <button type="submit" class="save-button">
-                            Add Supplier
-                        </button>
-
-                    </div>
-
-                </form>
-
-            </div>
-
-        </section>
-
-    </main>
-
+<header class="header">
+<div class="logo"><div class="logo-icon">🎂</div><div><h3>SweetBites</h3><p>Inventory System</p></div></div>
+<div class="admin"><div class="avatar">A</div><div><strong>Administrator</strong><br><small>admin</small></div></div>
+</header>
+<aside class="sidebar">
+<a href="admin_dashboard.php">Dashboard</a>
+<a href="admin_ingredient.php">Ingredient Stock</a>
+<a href="supplier.php" class="active">Supplier</a>
+<a href="admin_purchase_orders.php">Purchase Order</a>
+<a href="admin_catalog.php">Product Catalog</a>
+</aside>
+<main class="main">
+<div class="heading"><h2>Add New Supplier</h2><p>Register a new supplier in the SweetBites system</p></div>
+<section class="panel">
+<h3>Supplier Information</h3>
+<form action="save_supplier.php" method="POST">
+<div class="form-grid">
+<div class="field">
+<label>Supplier Name *</label>
+<input type="text" name="supplier_name" required>
 </div>
-
+<div class="field">
+<label>Contact Person *</label>
+<input type="text" name="contact_person" required>
+</div>
+<div class="field">
+<label>Phone Number *</label>
+<input type="text" name="phone" required>
+</div>
+<div class="field">
+<label>Email Address</label>
+<input type="email" name="email">
+</div>
+<div class="field full">
+<label>Address</label>
+<textarea name="address"></textarea>
+</div>
+<div class="field">
+<label>Status *</label>
+<select name="status" required>
+<option value="Active">Active</option>
+<option value="Inactive">Inactive</option>
+</select>
+</div>
+</div>
+<div class="buttons">
+<button type="submit" class="primary">Save Supplier</button>
+<a href="supplier.php" class="btn secondary">Cancel</a>
+</div>
+</form>
+</section>
+</main>
 </body>
 </html>

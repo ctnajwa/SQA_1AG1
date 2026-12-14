@@ -2,443 +2,390 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SweetBites - Add Supplier</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SweetBites - Add Supplier</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Arial, sans-serif;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
 
-        body {
-            background: #F5F5F5;
-            color: #333;
-        }
+body {
+    background: #f5f5f5;
+    color: #333;
+    font-size: 13px;
+}
 
-        .navbar {
-            background: white;
-            padding: 12px 26px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #EEE;
-        }
+/* HEADER */
+.header {
+    height: 46px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid #e8e8e8;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+}
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
 
-        .logo-box {
-            width: 42px;
-            height: 42px;
-            background: #6E2C4A;
-            border-radius: 9px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 21px;
-        }
+.logo-icon {
+    width: 29px;
+    height: 29px;
+    background: #71364f;
+    color: white;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        .brand-name {
-            font-size: 18px;
-            font-weight: 700;
-            color: #4A1F33;
-        }
+.logo h3 {
+    color: #71364f;
+    font-size: 13px;
+}
 
-        .brand-sub {
-            font-size: 12px;
-            color: #999;
-        }
+.logo p {
+    color: #888;
+    font-size: 9px;
+    margin-top: 2px;
+}
 
-        .user {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+.admin {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+}
 
-        .avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: #6E2C4A;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-        }
+.admin-avatar {
+    width: 27px;
+    height: 27px;
+    background: #71364f;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        .user-info {
-            text-align: right;
-            font-size: 13px;
-        }
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    top: 46px;
+    left: 0;
+    width: 143px;
+    height: calc(100vh - 46px);
+    background: white;
+    border-right: 1px solid #e8e8e8;
+    padding-top: 15px;
+}
 
-        .user-info p {
-            color: #999;
-        }
+.sidebar a {
+    display: block;
+    padding: 12px 15px;
+    color: #777;
+    text-decoration: none;
+    font-size: 11px;
+    border-left: 3px solid transparent;
+}
 
-        .dashboard {
-            display: flex;
-            min-height: calc(100vh - 67px);
-        }
+.sidebar a:hover,
+.sidebar a.active {
+    background: #f8f1f4;
+    color: #71364f;
+}
 
-        .sidebar {
-            width: 210px;
-            background: white;
-            border-right: 1px solid #EEE;
-            padding: 22px 0;
-            flex-shrink: 0;
-        }
+.sidebar a.active {
+    font-weight: bold;
+    border-left-color: #71364f;
+}
 
-        .sidebar a {
-            display: block;
-            padding: 13px 22px;
-            font-size: 13.5px;
-            color: #666;
-            text-decoration: none;
-            border-left: 3px solid transparent;
-        }
+/* MAIN */
+.main {
+    margin-left: 143px;
+    padding: 70px 25px 30px;
+    min-height: 100vh;
+}
 
-        .sidebar a:hover,
-        .sidebar a.active {
-            color: #4A1F33;
-            font-weight: 600;
-            border-left-color: #6E2C4A;
-            background: #F7F0F3;
-        }
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
 
-        .main-content {
-            flex: 1;
-            min-width: 0;
-            padding: 30px;
-        }
+.page-heading h2 {
+    color: #71364f;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
 
-        .page-header {
-            margin-bottom: 24px;
-        }
+.page-heading p {
+    color: #888;
+    font-size: 10px;
+}
 
-        .page-header h2 {
-            font-size: 27px;
-            color: #4A1F33;
-            margin-bottom: 6px;
-        }
+/* FORM PANEL */
+.form-panel {
+    background: white;
+    padding: 22px;
+    border-radius: 8px;
+    border: 1px solid #e8e8e8;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.025);
+    max-width: 850px;
+}
 
-        .page-header p {
-            font-size: 14px;
-            color: #999;
-        }
+.form-title {
+    color: #71364f;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
 
-        .form-card {
-            background: white;
-            border-radius: 12px;
-            border: 1px solid #EEE;
-            padding: 28px;
-            max-width: 760px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-        }
+.form-description {
+    color: #888;
+    font-size: 10px;
+    margin-bottom: 20px;
+}
 
-        .form-group {
-            margin-bottom: 20px;
-        }
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px 20px;
+}
 
-        .form-group label {
-            display: block;
-            font-size: 14px;
-            font-weight: 500;
-            color: #555;
-            margin-bottom: 8px;
-        }
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
 
-        .required {
-            color: #6E2C4A;
-        }
+.form-group.full {
+    grid-column: 1 / -1;
+}
 
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid #DDD;
-            border-radius: 8px;
-            font-size: 14px;
-            background: #FAFAFA;
-            color: #333;
-            outline: none;
-        }
+label {
+    font-size: 10px;
+    font-weight: bold;
+    color: #555;
+}
 
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            border-color: #6E2C4A;
-            background: white;
-            box-shadow: 0 0 0 3px rgba(110,44,74,0.1);
-        }
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    font-size: 11px;
+    background: white;
+}
 
-        .form-group textarea {
-            resize: vertical;
-        }
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #71364f;
+}
 
-        .form-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 12px;
-            padding-top: 20px;
-            border-top: 1px solid #EEE;
-            margin-top: 25px;
-        }
+textarea {
+    height: 75px;
+    resize: vertical;
+}
 
-        .cancel-button,
-        .save-button {
-            padding: 12px 22px;
-            border-radius: 7px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            text-align: center;
-        }
+/* BUTTONS */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid #eee;
+}
 
-        .cancel-button {
-            background: white;
-            color: #666;
-            border: 1px solid #DDD;
-        }
+.btn {
+    padding: 9px 17px;
+    border-radius: 5px;
+    font-size: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid transparent;
+}
 
-        .save-button {
-            background: #6E2C4A;
-            color: white;
-            border: none;
-        }
+.save-btn {
+    background: #71364f;
+    color: white;
+}
 
-        .save-button:hover {
-            background: #5A2139;
-        }
+.save-btn:hover {
+    background: #54263b;
+}
 
-        @media (max-width: 800px) {
-            .sidebar {
-                display: none;
-            }
+.cancel-btn {
+    background: white;
+    color: #555;
+    border-color: #ddd;
+}
 
-            .main-content {
-                padding: 20px;
-            }
+.cancel-btn:hover {
+    background: #f5f5f5;
+}
 
-            .form-card {
-                padding: 20px;
-            }
-        }
+.required {
+    color: #b33b55;
+}
 
-        @media (max-width: 480px) {
-            .user-info {
-                display: none;
-            }
+/* RESPONSIVE */
+@media(max-width: 650px) {
+    .sidebar {
+        width: 115px;
+    }
 
-            .form-actions {
-                flex-direction: column-reverse;
-            }
+    .main {
+        margin-left: 115px;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
 
-            .cancel-button,
-            .save-button {
-                width: 100%;
-            }
-        }
-    </style>
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <header class="navbar">
-        <div class="brand">
-            <div class="logo-box">🎂</div>
-            <div>
-                <div class="brand-name">SweetBites</div>
-                <div class="brand-sub">Inventory System</div>
-            </div>
+<!-- HEADER -->
+<header class="header">
+    <div class="logo">
+        <div class="logo-icon">🎂</div>
+        <div>
+            <h3>SweetBites</h3>
+            <p>Inventory System</p>
         </div>
-
-        <div class="user">
-            <div class="avatar">A</div>
-            <div class="user-info">
-                <strong>Administrator</strong>
-                <p>Admin</p>
-            </div>
-        </div>
-    </header>
-
-    <div class="dashboard">
-
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <nav>
-<<<<<<< HEAD
-                <a href="admin_dashboard.html" class="nav-item">
-                    <span>⌂</span> Dashboard
-                </a>
-                <a href="#" class="nav-item">
-                    <span>🥣</span> Ingredient Stock
-                </a>
-                <a href="supplier.html" class="nav-item active">
-                    <span>🚚</span> Supplier
-                </a>
-                <a href="admin_purchase_orders.php" class="nav-item">
-                    <span>📋</span> Purchasing Order
-                </a>
-                <a href="admin_catalog.html" class="nav-item">
-                    <span>🎂</span> Product Catalog
-                </a>
-=======
-                <a href="admin_dashboard.html">Dashboard</a>
-                <a href="admin_ingredient.php">Ingredient Stock</a>
-                <a href="supplier.html" class="active">Supplier</a>
-                <a href="admin_purchase_orders.html">Purchasing Order</a>
-                <a href="admin_catalog.html">Product Catalog</a>
->>>>>>> origin/main
-            </nav>
-        </aside>
-
-        <!-- Main content -->
-        <main class="main-content">
-
-            <div class="page-header">
-                <h2>Supplier Information</h2>
-                <p>Enter the details of the new supplier below.</p>
-            </div>
-
-            <div class="form-card">
-
-                <form id="addSupplierForm">
-
-                    <div class="form-group">
-                        <label for="supplier_name">
-                            Supplier Name <span class="required">*</span>
-                        </label>
-                        <input
-                            type="text"
-                            id="supplier_name"
-                            maxlength="100"
-                            placeholder="Enter supplier name"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="contact_person">Contact Person</label>
-                        <input
-                            type="text"
-                            id="contact_person"
-                            maxlength="100"
-                            placeholder="Enter contact person"
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="phone">Phone Number</label>
-                        <input
-                            type="tel"
-                            id="phone"
-                            maxlength="20"
-                            placeholder="Enter phone number"
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input
-                            type="email"
-                            id="email"
-                            maxlength="100"
-                            placeholder="Enter email address"
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="address">Address</label>
-                        <textarea
-                            id="address"
-                            rows="4"
-                            placeholder="Enter supplier address"
-                        ></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="status">Supplier Status</label>
-                        <select id="status">
-                            <option value="Active">Active</option>
-                            <option value="Inactive">Inactive</option>
-                        </select>
-                    </div>
-
-                    <div class="form-actions">
-                        <a href="supplier.html" class="cancel-button">
-                            Cancel
-                        </a>
-
-                        <button type="submit" class="save-button">
-                            Add Supplier
-                        </button>
-                    </div>
-
-                </form>
-            </div>
-
-        </main>
     </div>
 
-    <script>
-        const STORAGE_KEY = "sweetBitesSuppliers";
+    <div class="admin">
+        <div class="admin-avatar">A</div>
+        <div>
+            <strong>Administrator</strong><br>
+            <small>admin</small>
+        </div>
+    </div>
+</header>
 
-        document.getElementById("addSupplierForm").addEventListener(
-            "submit",
-            function(event) {
-                event.preventDefault();
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <a href="admin_dashboard.php">Dashboard</a>
+    <a href="admin_ingredient.php">Ingredient Stock</a>
+    <a href="supplier.php" class="active">Supplier</a>
+    <a href="admin_purchase_orders.php">Purchase Order</a>
+    <a href="admin_catalog.php">Product Catalog</a>
+</aside>
 
-                const supplier = {
-                    id: Date.now().toString(),
-                    name: document.getElementById("supplier_name").value.trim(),
-                    contact: document.getElementById("contact_person").value.trim(),
-                    phone: document.getElementById("phone").value.trim(),
-                    email: document.getElementById("email").value.trim(),
-                    address: document.getElementById("address").value.trim(),
-                    status: document.getElementById("status").value
-                };
+<!-- MAIN CONTENT -->
+<main class="main">
 
-                if (!supplier.name) {
-                    alert("Please enter a supplier name.");
-                    return;
-                }
+    <div class="page-heading">
+        <div>
+            <h2>Add New Supplier</h2>
+            <p>Add supplier information to SweetBites</p>
+        </div>
+    </div>
 
-                try {
-                    const saved = localStorage.getItem(STORAGE_KEY);
-                    let suppliers = saved ? JSON.parse(saved) : [];
+    <section class="form-panel">
 
-                    if (!Array.isArray(suppliers)) {
-                        suppliers = [];
-                    }
+        <h3 class="form-title">Supplier Information</h3>
+        <p class="form-description">
+            Enter the details of the new supplier below.
+        </p>
 
-                    suppliers.push(supplier);
+        <form action="save_supplier.php" method="POST">
 
-                    localStorage.setItem(
-                        STORAGE_KEY,
-                        JSON.stringify(suppliers)
-                    );
+            <div class="form-grid">
 
-                    alert("Supplier added successfully!");
+                <div class="form-group">
+                    <label>Supplier Name <span class="required">*</span></label>
+                    <input
+                        type="text"
+                        name="supplier_name"
+                        placeholder="Enter supplier name"
+                        required>
+                </div>
 
-                    window.location.href = "supplier.html";
+                <div class="form-group">
+                    <label>Contact Person <span class="required">*</span></label>
+                    <input
+                        type="text"
+                        name="contact_person"
+                        placeholder="Enter contact person"
+                        required>
+                </div>
 
-                } catch (error) {
-                    alert("Unable to save supplier information.");
-                }
-            }
-        );
-    </script>
+                <div class="form-group">
+                    <label>Phone Number <span class="required">*</span></label>
+                    <input
+                        type="tel"
+                        name="phone"
+                        placeholder="Enter phone number"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter email address">
+                </div>
+
+                <div class="form-group full">
+                    <label>Address</label>
+                    <textarea
+                        name="address"
+                        placeholder="Enter supplier address"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="status" required>
+                        <option value="Active" selected>Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <a href="supplier.php" class="btn cancel-btn">Cancel</a>
+                <button type="submit" class="btn save-btn">
+                    Save Supplier
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
 
 </body>
 </html>
