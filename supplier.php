@@ -2,7 +2,7 @@
 <?php
 include "db.php";
 
-// Get supplier records
+// Get all supplier records
 $sql = "SELECT * FROM supplier ORDER BY supplier_id DESC";
 $result = $conn->query($sql);
 
@@ -32,7 +32,6 @@ foreach ($suppliers as $supplier) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>SweetBites - Manage Supplier</title>
 
 <style>
@@ -44,68 +43,65 @@ foreach ($suppliers as $supplier) {
 }
 
 body {
-    background: #f5f5f5;
-    color: #333;
-    font-size: 13px;
+    background: #fff7f5;
+    color: #3d3030;
+    font-size: 14px;
 }
 
-/* TOP HEADER */
+/* HEADER */
 .header {
-    height: 46px;
+    height: 65px;
     width: 100%;
-    background: #fff;
+    background: white;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 20px;
-    border-bottom: 1px solid #e8e8e8;
+    padding: 0 25px;
+    border-bottom: 1px solid #f0dfe3;
     position: fixed;
     top: 0;
-    left: 0;
     z-index: 100;
 }
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 12px;
 }
 
 .logo-icon {
-    width: 29px;
-    height: 29px;
-    background: #71364f;
-    color: white;
-    border-radius: 6px;
+    width: 40px;
+    height: 40px;
+    background: #f8dce4;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
+    font-size: 22px;
 }
 
 .logo h3 {
-    font-size: 13px;
     color: #71364f;
+    font-size: 17px;
 }
 
 .logo p {
-    font-size: 9px;
-    color: #888;
-    margin-top: 2px;
+    color: #999;
+    font-size: 10px;
+    margin-top: 3px;
 }
 
 .admin {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 11px;
+    gap: 10px;
 }
 
 .admin-avatar {
-    width: 27px;
-    height: 27px;
-    background: #71364f;
-    color: white;
+    width: 38px;
+    height: 38px;
+    background: #f8dce4;
+    color: #71364f;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -116,40 +112,35 @@ body {
 /* SIDEBAR */
 .sidebar {
     position: fixed;
-    top: 46px;
+    top: 65px;
     left: 0;
-    width: 143px;
-    height: calc(100vh - 46px);
-    background: white;
-    border-right: 1px solid #e8e8e8;
-    padding-top: 15px;
+    width: 200px;
+    height: calc(100vh - 65px);
+    background: #71364f;
+    padding: 25px 12px;
 }
 
 .sidebar a {
     display: block;
-    padding: 12px 15px;
-    color: #777;
+    padding: 14px 15px;
+    margin-bottom: 8px;
+    color: white;
     text-decoration: none;
-    font-size: 11px;
-    border-left: 3px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
 }
 
-.sidebar a:hover {
-    background: #f8f1f4;
-    color: #71364f;
-}
-
+.sidebar a:hover,
 .sidebar a.active {
-    background: #f8f1f4;
+    background: white;
     color: #71364f;
     font-weight: bold;
-    border-left-color: #71364f;
 }
 
-/* MAIN CONTENT */
+/* MAIN */
 .main {
-    margin-left: 143px;
-    padding: 65px 25px 30px;
+    margin-left: 200px;
+    padding: 90px 30px 35px;
     min-height: 100vh;
 }
 
@@ -157,76 +148,104 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 17px;
+    margin-bottom: 25px;
 }
 
 .page-heading h2 {
     color: #71364f;
-    font-size: 18px;
-    margin-bottom: 5px;
+    font-size: 24px;
+    margin-bottom: 6px;
 }
 
 .page-heading p {
-    color: #888;
-    font-size: 10px;
+    color: #999;
+    font-size: 13px;
 }
 
 .add-btn {
-    background: #71364f;
+    background: #c96b89;
     color: white;
-    border: none;
-    border-radius: 5px;
-    padding: 10px 15px;
+    padding: 12px 18px;
+    border-radius: 7px;
     text-decoration: none;
-    font-size: 10px;
+    font-size: 13px;
     font-weight: bold;
 }
 
 .add-btn:hover {
-    background: #54263b;
+    background: #71364f;
 }
 
-/* TABLE PANEL */
+/* SUCCESS MESSAGE */
+.success-message {
+    background: #e3f3e8;
+    color: #287747;
+    border: 1px solid #cde8d5;
+    padding: 13px 16px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+/* SUMMARY CARDS */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: white;
+    border: 1px solid #f0dfe3;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.summary-card p {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.summary-card h3 {
+    color: #71364f;
+    font-size: 25px;
+}
+
+/* PANEL */
 .panel {
     background: white;
-    padding: 18px;
-    border-radius: 8px;
-    border: 1px solid #eeeeee;
-    box-shadow: 0 2px 7px rgba(0,0,0,0.025);
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #f0dfe3;
 }
 
 .panel-title {
     color: #71364f;
-    font-size: 14px;
-    margin-bottom: 15px;
+    font-size: 18px;
+    margin-bottom: 18px;
 }
 
-/* SEARCH AND FILTER */
+/* FILTERS */
 .filters {
-    display: grid;
-    grid-template-columns: minmax(180px, 1fr) 145px auto auto;
-    gap: 8px;
-    align-items: end;
-    margin-bottom: 16px;
-}
-
-.filter-group label {
-    display: block;
-    color: #555;
-    font-size: 10px;
-    margin-bottom: 6px;
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
 }
 
 .filters input,
 .filters select {
-    width: 100%;
-    height: 34px;
-    padding: 8px 10px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    background: white;
+    padding: 11px 13px;
+    border: 1px solid #ead6dc;
+    border-radius: 7px;
     outline: none;
-    font-size: 10px;
+    font-size: 13px;
+}
+
+.filters input {
+    flex: 1;
+    min-width: 200px;
 }
 
 .filters input:focus,
@@ -236,11 +255,10 @@ body {
 
 .filter-btn,
 .clear-btn {
-    height: 34px;
-    padding: 0 15px;
-    border-radius: 5px;
-    font-size: 10px;
+    padding: 10px 18px;
+    border-radius: 7px;
     cursor: pointer;
+    font-size: 12px;
 }
 
 .filter-btn {
@@ -251,8 +269,8 @@ body {
 
 .clear-btn {
     background: white;
-    color: #555;
-    border: 1px solid #ddd;
+    color: #71364f;
+    border: 1px solid #ead6dc;
 }
 
 /* TABLE */
@@ -268,35 +286,33 @@ table {
 }
 
 thead {
-    background: #f5f0f2;
+    background: #f8eff2;
 }
 
 th {
     text-align: left;
     color: #71364f;
-    font-size: 10px;
-    padding: 12px 9px;
-    white-space: nowrap;
+    font-size: 12px;
+    padding: 14px 10px;
 }
 
 td {
-    padding: 12px 9px;
-    border-bottom: 1px solid #eeeeee;
+    padding: 14px 10px;
+    border-bottom: 1px solid #f0e5e8;
     color: #555;
-    font-size: 10px;
-    vertical-align: middle;
+    font-size: 12px;
 }
 
 tbody tr:hover {
-    background: #fcf9fa;
+    background: #fffafa;
 }
 
+/* STATUS */
 .status {
     display: inline-block;
-    padding: 5px 9px;
+    padding: 6px 11px;
     border-radius: 20px;
-    font-size: 9px;
-    white-space: nowrap;
+    font-size: 11px;
 }
 
 .active-status {
@@ -309,75 +325,52 @@ tbody tr:hover {
     color: #a13c4b;
 }
 
-/* ACTION BUTTONS */
+/* ACTIONS */
 .action-btn {
     display: inline-block;
-    padding: 6px 9px;
-    margin-right: 3px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    background: white;
-    color: #71364f;
-    font-size: 9px;
+    padding: 7px 12px;
+    margin-right: 4px;
+    border-radius: 5px;
+    background: #c96b89;
+    color: white;
     text-decoration: none;
-}
-
-.action-btn:hover {
-    background: #f8f1f4;
+    font-size: 11px;
 }
 
 .delete-btn {
-    background: #f9e9ec;
-    border-color: #f3d9df;
-    color: #9b4056;
+    background: #f3b5c0;
+    color: #71364f;
+}
+
+.action-btn:hover {
+    opacity: 0.8;
 }
 
 .empty {
     text-align: center;
     padding: 30px;
     color: #999;
-    font-size: 11px;
-}
-
-.success-message {
-    background: #e3f3e8;
-    color: #287747;
-    border: 1px solid #cde8d5;
-    padding: 10px 13px;
-    border-radius: 5px;
-    margin-bottom: 15px;
-    font-size: 11px;
 }
 
 /* RESPONSIVE */
-@media (max-width: 800px) {
-    .filters {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .main {
-        padding-left: 15px;
-        padding-right: 15px;
-    }
-}
-
-@media (max-width: 550px) {
+@media (max-width: 700px) {
     .sidebar {
-        width: 115px;
+        width: 145px;
     }
 
     .main {
-        margin-left: 115px;
+        margin-left: 145px;
+        padding: 85px 15px 25px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
     }
 
     .page-heading {
         align-items: flex-start;
-        gap: 12px;
         flex-direction: column;
-    }
-
-    .filters {
-        grid-template-columns: 1fr;
+        gap: 15px;
     }
 }
 </style>
@@ -385,9 +378,7 @@ tbody tr:hover {
 
 <body>
 
-<!-- HEADER -->
 <header class="header">
-
     <div class="logo">
         <div class="logo-icon">🎂</div>
         <div>
@@ -400,22 +391,19 @@ tbody tr:hover {
         <div class="admin-avatar">A</div>
         <div>
             <strong>Administrator</strong><br>
-            <small>admin</small>
+            <small>Admin</small>
         </div>
     </div>
-
 </header>
 
-<!-- SIDEBAR -->
 <aside class="sidebar">
-    <a href="admin_dashboard.php">Dashboard</a>
-    <a href="admin_ingredient.php">Ingredient Stock</a>
-    <a href="supplier.php" class="active">Supplier</a>
-    <a href="admin_purchase_orders.php">Purchase Order</a>
-    <a href="admin_catalog.php">Product Catalog</a>
+    <a href="admin_dashboard.php">⌂ Dashboard</a>
+    <a href="admin_ingredient.php">🥣 Ingredient Stock</a>
+    <a href="supplier.php" class="active">🚚 Supplier</a>
+    <a href="admin_purchase_orders.php">📋 Purchasing Order</a>
+    <a href="admin_catalog.php">🎂 Product Catalog</a>
 </aside>
 
-<!-- MAIN CONTENT -->
 <main class="main">
 
     <div class="page-heading">
@@ -431,41 +419,55 @@ tbody tr:hover {
 
     <?php if (isset($_GET['success']) && $_GET['success'] === 'added'): ?>
         <div class="success-message">
-            Supplier added successfully.
+            Supplier added successfully!
         </div>
     <?php endif; ?>
 
     <?php if (isset($_GET['success']) && $_GET['success'] === 'updated'): ?>
         <div class="success-message">
-            Supplier updated successfully.
+            Supplier updated successfully!
         </div>
     <?php endif; ?>
 
-    <!-- SUPPLIER TABLE PANEL -->
+    <?php if (isset($_GET['success']) && $_GET['success'] === 'deleted'): ?>
+        <div class="success-message">
+            Supplier deleted successfully!
+        </div>
+    <?php endif; ?>
+
+    <div class="summary-grid">
+        <div class="summary-card">
+            <p>Total Suppliers</p>
+            <h3><?php echo $totalSuppliers; ?></h3>
+        </div>
+
+        <div class="summary-card">
+            <p>Active Suppliers</p>
+            <h3><?php echo $activeSuppliers; ?></h3>
+        </div>
+
+        <div class="summary-card">
+            <p>Inactive Suppliers</p>
+            <h3><?php echo $inactiveSuppliers; ?></h3>
+        </div>
+    </div>
+
     <section class="panel">
 
         <h3 class="panel-title">Supplier List</h3>
 
-        <!-- FILTERS -->
         <div class="filters">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search supplier name, contact or phone..."
+                oninput="filterSuppliers()">
 
-            <div class="filter-group">
-                <label for="searchInput">Search</label>
-                <input
-                    type="text"
-                    id="searchInput"
-                    placeholder="Supplier name, contact or phone"
-                    oninput="filterSuppliers()">
-            </div>
-
-            <div class="filter-group">
-                <label for="statusFilter">Status</label>
-                <select id="statusFilter" onchange="filterSuppliers()">
-                    <option value="">All statuses</option>
-                    <option value="active">Active</option>
-                    <option value="inactive">Inactive</option>
-                </select>
-            </div>
+            <select id="statusFilter" onchange="filterSuppliers()">
+                <option value="">All Statuses</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
 
             <button type="button" class="filter-btn" onclick="filterSuppliers()">
                 Filter
@@ -474,18 +476,14 @@ tbody tr:hover {
             <button type="button" class="clear-btn" onclick="clearFilters()">
                 Clear
             </button>
-
         </div>
 
-        <!-- SUPPLIER TABLE -->
         <div class="table-container">
-
             <table id="supplierTable">
-
                 <thead>
                     <tr>
                         <th>Supplier ID</th>
-                        <th>Supplier</th>
+                        <th>Supplier Name</th>
                         <th>Contact Person</th>
                         <th>Phone</th>
                         <th>Email</th>
@@ -500,7 +498,6 @@ tbody tr:hover {
                 <?php if ($totalSuppliers > 0): ?>
 
                     <?php foreach ($suppliers as $supplier): ?>
-
                         <tr class="supplier-row">
 
                             <td>
@@ -541,21 +538,18 @@ tbody tr:hover {
                             </td>
 
                             <td>
-                                <a
-                                    class="action-btn"
-                                    href="edit_supplier.php?id=<?php echo (int)$supplier['supplier_id']; ?>">
+                                <a class="action-btn"
+                                   href="edit_supplier.php?id=<?php echo (int)$supplier['supplier_id']; ?>">
                                     Edit
                                 </a>
 
-                                <a
-                                    class="action-btn delete-btn"
-                                    href="delete_supplier.php?id=<?php echo (int)$supplier['supplier_id']; ?>">
+                                <a class="action-btn delete-btn"
+                                   href="delete_supplier.php?id=<?php echo (int)$supplier['supplier_id']; ?>">
                                     Delete
                                 </a>
                             </td>
 
                         </tr>
-
                     <?php endforeach; ?>
 
                 <?php else: ?>
@@ -569,9 +563,7 @@ tbody tr:hover {
                 <?php endif; ?>
 
                 </tbody>
-
             </table>
-
         </div>
 
     </section>
@@ -592,14 +584,14 @@ function filterSuppliers() {
         const matchesSearch = rowText.includes(search);
         const matchesStatus = status === "" || rowStatus.includes(status);
 
-        row.style.display = (matchesSearch && matchesStatus) ? "" : "none";
+        row.style.display =
+            (matchesSearch && matchesStatus) ? "" : "none";
     });
 }
 
 function clearFilters() {
     document.getElementById("searchInput").value = "";
     document.getElementById("statusFilter").value = "";
-
     filterSuppliers();
 }
 </script>

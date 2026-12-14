@@ -773,7 +773,7 @@ function getCustomerBadgeClass(string $availability): string {
 
     <div class="modal-footer">
       <button type="button" class="btn-secondary" onclick="closeModal()">Close</button>
-      <button type="button" class="btn-primary">🛒 Add to Cart</button>
+      <button type="button" class="btn-primary" id="modalAddToCart">🛒 Add to Cart</button>
     </div>
 
   </div>
@@ -811,6 +811,7 @@ function getCustomerBadgeClass(string $availability): string {
     const badgeEl = document.getElementById('modalBadge');
     badgeEl.className = `status-badge ${badgeClass}`;
     badgeEl.textContent = status.toUpperCase();
+    document.getElementById('modalAddToCart').hidden = status.trim().toLowerCase() === 'out of stock';
 
     document.getElementById('detailModal').classList.add('active');
   }

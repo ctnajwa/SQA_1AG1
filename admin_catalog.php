@@ -8,9 +8,12 @@ if (empty($_SESSION["user_id"]) || ($_SESSION["role"] ?? null) !== "Admin") {
 
 include "db.php";
 
-$toastMessage = isset($_GET["updated"]) && $_GET["updated"] === "1"
-    ? "Cake Information Successfully Updated"
-    : "";
+$toastMessage = "";
+if (isset($_GET["created"]) && $_GET["created"] === "1") {
+    $toastMessage = "Cake added successfully.";
+} elseif (isset($_GET["updated"]) && $_GET["updated"] === "1") {
+    $toastMessage = "Cake Information Successfully Updated";
+}
 
 // Handle POST delete request
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete_id"])) {

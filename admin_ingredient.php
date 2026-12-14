@@ -613,11 +613,11 @@ $conn->close();
 
         <!-- Sidebar navigation -->
         <aside class="sidebar">
-            <a href="admin_dashboard.html">Dashboard</a>
+            <a href="admin_dashboard.php">Dashboard</a>
             <a href="admin_ingredient.php" class="active">Ingredient Stock</a>
-            <a href="supplier.html">Supplier</a>
-            <a href="admin_purchase_orders.html">Purchase Order</a>
-            <a href="admin_catalog.html">Product Catalog</a>
+            <a href="supplier.php">Supplier</a>
+            <a href="admin_purchase_orders.php">Purchase Order</a>
+            <a href="admin_catalog.php">Product Catalog</a>
         </aside>
 
         <main class="main">
